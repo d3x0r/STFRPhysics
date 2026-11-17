@@ -1,0 +1,218 @@
+<canvas id="simCanvas" width="800" height="600" style="background:#050505"></canvas>
+<script>
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+let t = 0;
+//let sun = { x: 100, y: 300 };
+//let mercury = { x: 100, y: 150, vx: 5.5, vy: 0 };
+let path = [];
+
+// Physical Constants (Scaled for simulation)
+//const C = 100;           // Speed of gravity/light
+const V_SUN_VEC = { x: 0.37, y: 0 }; // 370km/s scaled (0.0037 * C)
+//const G = 1;             // Gravitational constant
+//const M_SUN = 5000;      // Mass of Sun
+
+function getRetardedSun(mercuryPos, sunPos) {
+    let dt = 0;
+    let retardedPos = { x: sunPos.x, y: sunPos.y };
+    
+    // Iterate 3 times to converge on the retarded position
+    for (let i = 0; i < 3; i++) {
+        let dist = Math.hypot(mercuryPos.x - retardedPos.x, mercuryPos.y - retardedPos.y);
+        dt = dist / C; 
+        // Look back: Where was the sun 'dt' seconds ago?
+        retardedPos.x = sunPos.x - V_SUN_VEC.x * dt;
+        retardedPos.y = sunPos.y - V_SUN_VEC.y * dt;
+    }
+    return retardedPos;
+}
+
+let jupiter = { x: 500, y: 300, vx: 0, vy: 2.0, mass: 500 };
+
+function update() {
+}
+
+
+// Add these variables to your existing setup
+const GRID_SIZE = 15; // Resolution of the density field
+const FIELD_INTENSITY = 0.5;
+
+function drawField(sRet) {
+    const cols = Math.ceil(canvas.width / GRID_SIZE);
+    const rows = Math.ceil(canvas.height / GRID_SIZE);
+
+    for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+            let px = i * GRID_SIZE;
+            let py = j * GRID_SIZE;
+
+            // Calculate distance to the "Ghost Sun"
+            let dx = px - sRet.x;
+            let dy = py - sRet.y;
+            let r = Math.hypot(dx, dy);
+
+            // Calculate Angle relative to Sun's motion vector
+            // This creates the asymmetry in your density model
+            let angle = Math.atan2(dy, dx);
+            let motionAngle = Math.atan2(V_SUN_VEC.y, V_SUN_VEC.x);
+            let cosTheta = Math.cos(angle - motionAngle);
+
+            // The Liénard-Wiechert density factor
+            // Squashes the field in front, elongates in back
+            let beta = Math.hypot(V_SUN_VEC.x, V_SUN_VEC.y) / C;
+            let density = (G * M_SUN) / (r * (1 - beta * cosTheta));
+
+            // Map density to color (Opacity represents 'wider' space)
+            let alpha = Math.min(density * FIELD_INTENSITY, 0.8);
+            ctx.fillStyle = `rgba(100, 150, 255, ${alpha})`;
+            ctx.fillRect(px, py, GRID_SIZE, GRID_SIZE);
+        }
+    }
+}
+
+// Physical Constants
+const C = 100;
+const V_CMB = { x: 0.37, y: 0 }; // The "Fixed Frame" drift
+const G = 1;
+const M_SUN = 5000;
+const INERTIA_BOOST = 0.05; // The "carry forward" factor from rear contraction
+
+let sun = { x: 100, y: 300, vx: V_CMB.x, vy: V_CMB.y };
+let mercury = { x: 100, y: 180, vx: 5.8, vy: 0 };
+
+function update() {
+    // 1. CALCULATE SUN'S SELF-SUSTAINING MOTION (Inertia as a wave)
+    // The contraction behind the Sun helps it maintain its velocity
+    sun.vx += (V_CMB.x - sun.vx) * INERTIA_BOOST; 
+    sun.x += sun.vx;
+    sun.y += sun.vy;
+
+    // 2. FIND RETARDED POSITION (The Ghost Sun)
+    let sRet = getRetardedSun(mercury, sun);
+
+    // 3. ASYMMETRIC FIELD CALCULATION
+    let dx = sRet.x - mercury.x;
+    let dy = sRet.y - mercury.y;
+    let r = Math.hypot(dx, dy);
+    
+    // Angle of Mercury relative to Sun's motion
+    let angleToMercury = Math.atan2(dy, dx);
+    let motionAngle = Math.atan2(sun.vy, sun.vx);
+    let cosTheta = Math.cos(angleToMercury - motionAngle);
+
+    // 4. THE LAW OF MOMENTARITY ADJUSTMENT
+    // We modify gravity based on whether Mercury is in the "Wide" or "Contracted" zone
+    // front (+cosTheta): wider space | back (-cosTheta): pinched space
+    let rs = (2 * G * M_SUN) / (C * C);
+    let asymmetricFactor = 1 + (rs / r) * cosTheta; 
+    
+    let force = (G * M_SUN) / (r * r) * asymmetricFactor;
+
+    // 5. APPLY ACCELERATION
+    mercury.vx += (dx / r) * force;
+    mercury.vy += (dy / r) * force;
+    mercury.x += mercury.vx;
+    mercury.y += mercury.vy;
+
+    draw(sRet, asymmetricFactor);
+    requestAnimationFrame(update);
+}
+
+// ... (getRetardedSun and draw functions as before)
+
+/*
+function update() {
+    // 1. Move the Sun through the CMB frame
+    sun.x += V_SUN_VEC.x;
+    sun.y += V_SUN_VEC.y;
+
+    // 2. Find the "Ghost Sun" (Retarded Position)
+    // 1. Sun's Base CMB Motion
+    let baseV = { x: 0.37, y: 0 };
+
+    // 2. Jupiter's effect on the Sun (The Wobble)
+    let djx = jupiter.x - sun.x;
+    let djy = jupiter.y - sun.y;
+    let rj = Math.hypot(djx, djy);
+    let sunAccel = (G * jupiter.mass) / (rj * rj);
+    
+    // Update Sun's dynamic velocity
+    sun.vx = baseV.x + (djx / rj) * sunAccel;
+    sun.vy = baseV.y + (djy / rj) * sunAccel;
+    
+    sun.x += sun.vx;
+    sun.y += sun.vy;
+
+    // 3. Mercury still tracks the GHOST Sun (Retarded Position)
+    // The Retarded Position now accounts for the wobble!
+    let sRet = getRetardedSun(mercury, sun, {x: sun.vx, y: sun.vy});
+
+    // ... continue Mercury's acceleration toward sRet
+    //let sRet = getRetardedSun(mercury, sun);
+
+
+
+    // 3. Calculate Vector to Ghost Sun
+    let dx = sRet.x - mercury.x;
+    let dy = sRet.y - mercury.y;
+    let r = Math.hypot(dx, dy);
+    
+    // 4. Density Scaling (Your "Wider Space" + "Radial Compression")
+    // Note: 2GM/c^2 is the Schwarzschild radius 'rs'
+    let rs = (2 * G * M_SUN) / (C * C);
+    let radialCompression = 1 - (rs / r);
+    let lateralExpansion = 1 / radialCompression;
+
+    // 5. Apply Acceleration (Modified by your density factors)
+    // The force is directed toward the GHOST sun, not the real one
+    let force = (G * M_SUN) / (r * r);
+    
+    // We scale the 'pull' based on your radial/lateral logic
+    let ax = (dx / r) * force * lateralExpansion;
+    let ay = (dy / r) * force * lateralExpansion;
+
+    mercury.vx += ax;
+    mercury.vy += ay;
+    mercury.x += mercury.vx;
+    mercury.y += mercury.vy;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+drawField(sRet);
+    draw(sRet);
+    requestAnimationFrame(update);
+
+}
+*/
+
+function draw(sRet) {
+    
+    // Draw Ghost Sun (Gravity Source)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.beginPath();
+    ctx.arc(sRet.x, sRet.y, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Draw Real Sun
+    ctx.fillStyle = '#ffcc00';
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = "orange";
+    ctx.beginPath();
+    ctx.arc(sun.x, sun.y, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Draw Mercury
+    ctx.fillStyle = '#aaa';
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.arc(mercury.x, mercury.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+
+    // Center view on Sun for convenience
+    if(sun.x > canvas.width - 100) sun.x = 100; 
+}
+
+update();
+</script>

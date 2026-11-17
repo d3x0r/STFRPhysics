@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; overflow: hidden; background: #050505; font-family: sans-serif; }
+        canvas { display: block; }
+        
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #00f2ff;
+            user-select: none;
+        }
+
+        input[type=range] {
+            width: 200px;
+            cursor: pointer;
+            accent-color: #00f2ff;
+        }
+
+        label { display: block; margin-bottom: 5px; font-size: 12px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <label>STRENGTH: <span id="val">60</span></label>
+        <input type="range" id="strengthSlider" min="0" max="300" value="60">
+    </div>
+
+    <canvas id="spaceCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById('spaceCanvas');
+const ctx = canvas.getContext('2d');
+const slider = document.getElementById('strengthSlider');
+const valDisplay = document.getElementById('val');
+
+let width, height;
+let mouse = { x: -1000, y: -1000 };
+let currentStrength = 60;
+
+// Configuration
+const spacing = 25; 
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+// Listeners
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { 
+    mouse.x = e.clientX; 
+    mouse.y = e.clientY; 
+});
+slider.addEventListener('input', (e) => {
+    currentStrength = parseFloat(e.target.value);
+    valDisplay.innerText = currentStrength;
+});
+
+resize();
+
+function applyCurvature(x, y, mass, s) {
+    const dx = x - mass.x;
+    const dy = y - mass.y;
+    const d2 = dx * dx + dy * dy;
+    const eps = 0.001; // Your epsilon to prevent division by zero
+    
+    // Your Formula: 
+    // Result Vector = (dx,dy) * sqrt(dx²+dy²+s²+eps) / sqrt(dx²+dy²+eps)
+    const scale = Math.sqrt(d2 + s * s + eps) / Math.sqrt(d2 + eps);
+    
+    return {
+        x: mass.x + dx * scale,
+        y: mass.y + dy * scale
+    };
+}
+
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Setup stroke style
+    ctx.strokeStyle = '#00f2ff';
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 1;
+
+    // We draw the grid with a slightly higher step (10) for smoothness 
+    // while keeping the main grid lines at the 'spacing' interval (25)
+
+    // Horizontal grid lines
+    for (let y = 0; y <= height; y += spacing) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 10) {
+            const p = applyCurvature(x, y, mouse, currentStrength);
+            if (x === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+
+    // Vertical grid lines
+    for (let x = 0; x <= width; x += spacing) {
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 10) {
+            const p = applyCurvature(x, y, mouse, currentStrength);
+            if (y === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>

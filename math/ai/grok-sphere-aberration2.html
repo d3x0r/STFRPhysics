@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Kinematic Relativistic Sphere Intensity (Your Math)</title>
+<style>
+  body { margin:0; padding:20px; font-family:Arial, sans-serif; background:#111; color:#eee; }
+  canvas { background:#000; border:1px solid #444; display:block; margin:20px auto; }
+  .controls { text-align:center; margin:20px; }
+  label { margin:0 15px; font-size:1.1em; }
+  input[type=range] { width:220px; }
+</style>
+</head>
+<body>
+
+<h2>Intensity across moving sphere – transverse view (your kinematic model)</h2>
+<p>Velocity perpendicular to line of sight. Left = trailing/receding, right = leading/approaching. Central bright spot with symmetric fade expected.</p>
+
+<div class="controls">
+  <label>ß = <span id="betaVal">0.00</span></label>
+  <input type="range" id="beta" min="0" max="0.99" step="0.01" value="0" />
+  <br><br>
+  <label><input type="checkbox" id="lengthContract" checked> Length contraction (G)</label>
+  <label>C = <input type="number" id="C" value="1" step="0.1" min="0.1" style="width:60px;"></label>
+</div>
+
+<canvas id="canvas" width="900" height="400"></canvas>
+
+<script>
+// ====================== Your math pasted & adapted ======================
+
+const params = {
+  C: 1,
+  lengthContract: true,
+  lGam: 1.0,
+};
+
+class Vector {
+  constructor(x=0, y=0, z=0) { this.x = x; this.y = y; this.z = z; }
+  dot(a) { return this.x*a.x + this.y*a.y + this.z*a.z; }
+  times(n) { return new Vector(this.x*n, this.y*n, this.z*n); }
+  add(v) { return new Vector(this.x+v.x, this.y+v.y, this.z+v.z); }
+  sub(v) { return new Vector(this.x-v.x, this.y-v.y, this.z-v.z); }
+  mag() { return Math.hypot(this.x, this.y, this.z); }
+}
+
+function RealTime(T_o, V, P, V_o, P_o) {
+  const C = params.C;
+  let VV = V.x*V.x + V.y*V.y + V.z*V.z;
+  const lengthContract = params.lengthContract;
+  const lGam = lengthContract ? (V.x < C ? Math.sqrt(C*C - VV)/(C*C) : Math.sqrt(VV - C*C)/(C*C)) : 1;
+
+  const VLen = VV > 0 ? Math.sqrt(VV) : 1;
+  const dot = VLen === 0 ? 1 : (P.x*V.x + P.y*V.y + P.z*V.z) / VLen;
+  const X = P.x - V.x * dot / VLen * (1 - lGam);
+  const Y = P.y - V.y * dot / VLen * (1 - lGam);
+  const Z = P.z - V.z * dot / VLen * (1 - lGam);
+
+  const S = T_o;
+  const D = V.x; const E = V.y; const F = V.z;
+  const J = V_o.x; const K = V_o.y; const L = V_o.z;
+
+  const jsx = X - J*S;
+  const ksy = Y - K*S;
+  const lsz = Z - L*S;
+
+  const tmp = C*C*S + D*jsx + E*ksy + F*lsz;
+  const tmp2 = S*S*C*C - jsx*jsx - ksy*ksy - lsz*lsz;
+  const CV = C*C - VV;
+
+  if (Math.abs(CV) < 0.000001) {
+    const T = tmp2 / (2 * tmp);
+    return T < T_o ? [T] : [];
+  }
+
+  const delT_sq = tmp*tmp - CV*tmp2;
+  if (delT_sq < 0) return [];
+
+  const delT = Math.sqrt(delT_sq);
+  const T1 = (-delT + tmp) / CV;
+  const T2 = (+delT + tmp) / CV;
+
+  const results = [];
+  if (T1 < T_o) results.push(T1);
+  if (T2 < T_o && T2 !== T1) results.push(T2);
+  return results.length ? results : [];
+}
+
+// ====================== Canvas drawing ======================
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const betaSlider = document.getElementById("beta");
+const betaVal = document.getElementById("betaVal");
+const contractChk = document.getElementById("lengthContract");
+const cInput = document.getElementById("C");
+
+let beta = 0.0;
+let C_val = 1.0;
+
+betaSlider.addEventListener("input", () => { beta = +betaSlider.value; betaVal.textContent = beta.toFixed(2); draw(); });
+contractChk.addEventListener("change", () => { params.lengthContract = contractChk.checked; draw(); });
+cInput.addEventListener("input", () => { params.C = C_val = +cInput.value || 1; draw(); });
+
+function draw() {
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const r = 160;  // apparent radius
+
+  // Background faint grid
+  ctx.strokeStyle = "#222";
+  for (let i = -r; i <= r; i += 40) {
+    ctx.beginPath(); ctx.moveTo(cx + i, 0); ctx.lineTo(cx + i, canvas.height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, cy + i); ctx.lineTo(canvas.width, cy + i); ctx.stroke();
+  }
+
+  // Observer at (0,0), sphere center moving along x with speed beta*C
+  const V_source = {x: beta * params.C, y: 0, z: 0};
+  const P_observer = {x: 0, y: 0, z: 0};
+  const V_observer = {x: 0, y: 0, z: 0};
+
+  // Now = current observer time
+  const now = 1000;  // arbitrary large time so delays are relative
+
+  // Sample vertical slices across disk
+  const steps = 400;
+  for (let i = 0; i <= steps; i++) {
+    const frac = i / steps;           // 0=left/trailing, 1=right/leading
+    const x = cx - r + frac * 2 * r;
+    const dx_norm = (frac - 0.5) * 2; // -1 to +1
+
+    // Approximate surface point angle (transverse plane)
+    const phi = Math.asin(dx_norm);   // emission angle from center line
+
+    // Surface point in source rest frame (sphere radius 1)
+    const surf_x = Math.cos(phi);
+    const surf_y = Math.sin(phi);
+    const P_surf = {x: surf_x, y: surf_y, z: 0};
+
+    // Find emission time(s) from this point
+    const emitTimes = RealTime(now, V_source, P_surf, V_observer, P_observer);
+
+    let intensity = 0;
+    if (emitTimes.length > 0) {
+      // Take earliest valid emission time
+      const t_e = Math.min(...emitTimes.filter(t => t > 0 && t < now));
+      if (t_e > 0) {
+        // Basic intensity ~ 1 / propagation delay (photon arrival rate)
+        const delay = now - t_e;
+        intensity = 1 / (delay + 0.01); // avoid div0
+
+        // Optional: multiply by aberration compression factor (simplified)
+        const aberr_factor = 1 / (1 - beta * Math.sin(phi)); // rough beaming
+        intensity *= aberr_factor;
+      }
+    }
+
+    intensity = Math.max(0.05, Math.min(20, intensity)); // clamp for visibility
+
+    // Color gradient: brighter = white, dimmer = red/dark
+    const br = Math.floor(80 + intensity * 20);
+    const r_val = Math.floor(60 + (1 - frac) * 100); // more red on trailing
+    const g_val = Math.floor(br * (0.5 + 0.5 * frac));
+    const b_val = Math.floor(br * (0.4 + 0.6 * frac));
+
+    ctx.strokeStyle = `rgb(${r_val},${g_val},${b_val})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, cy - r * 0.98);
+    ctx.lineTo(x, cy + r * 0.98);
+    ctx.stroke();
+  }
+
+  // Draw outline circle
+  ctx.strokeStyle = "#aaa";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, 2*Math.PI);
+  ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = "#ccc";
+  ctx.font = "16px Arial";
+  ctx.fillText("Trailing (receding)", cx - r - 100, cy + r + 40);
+  ctx.fillText("Leading (approaching)", cx + r - 30, cy + r + 40);
+  ctx.fillText(`ß = ${beta.toFixed(2)}  |  C = ${params.C.toFixed(1)}`, cx - 80, 40);
+}
+
+draw(); // initial render
+</script>
+</body>
+</html>

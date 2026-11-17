@@ -1,0 +1,119 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Relativistic Sphere Intensity – side view</title>
+<style>
+  body { margin:0; padding:20px; font-family:Arial, sans-serif; background:#111; color:#eee; }
+  canvas { background:#000; border:1px solid #444; display:block; margin:20px auto; }
+  .controls { text-align:center; margin:20px; }
+  label { margin-right:10px; font-size:1.1em; }
+</style>
+</head>
+<body>
+
+<h2>Intensity across moving sphere (transverse view)</h2>
+<p>ß = v/c — slide to change velocity. Left = trailing side (dimmer), right = leading side (brighter).</p>
+
+<div class="controls">
+  <label for="beta">ß = <span id="betaValue">0.0</span></label>
+  <input type="range" id="beta" min="0" max="0.99" step="0.01" value="0" style="width:400px;" />
+</div>
+
+<canvas id="canvas" width="800" height="400"></canvas>
+
+<script>
+// ================================================================
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const betaSlider = document.getElementById("beta");
+const betaDisplay = document.getElementById("betaValue");
+
+let beta = 0.0;
+
+betaSlider.addEventListener("input", () => {
+  beta = parseFloat(betaSlider.value);
+  betaDisplay.textContent = beta.toFixed(2);
+  draw();
+});
+
+function draw() {
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const radius = 160;               // apparent radius in pixels
+
+  // Draw background grid (optional)
+  ctx.strokeStyle = "#222";
+  ctx.lineWidth = 1;
+  for (let i = -4; i <= 4; i++) {
+    const y = cy + i * 40;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+
+  // Intensity model parameters
+  const gamma = 1 / Math.sqrt(1 - beta * beta);
+  const power = 4.5;   // ~ d^{4–5} typical for flux + beaming
+
+  // Draw disk with intensity gradient
+  const steps = 300;
+  ctx.lineWidth = 2;
+
+  for (let i = 0; i <= steps; i++) {
+    const frac = i / steps;                   // 0 = left (trailing), 1 = right (leading)
+    const x = cx - radius + frac * 2 * radius;
+    const dx = (frac - 0.5) * 2;              // -1 .. +1 normalized position
+
+    // Angle from center in observer frame (approximate)
+    const theta_obs = Math.asin(dx);          // rough mapping to apparent angle
+
+    // In source rest frame, angle is aberration-back-transformed
+    // cos ?' = (cos ? - ß) / (1 - ß cos ?)   (inverse aberration)
+    const cos_theta = Math.cos(theta_obs);
+    const cos_theta_prime = (cos_theta + beta) / (1 + beta * cos_theta);
+    const theta_prime = Math.acos(Math.max(-1, Math.min(1, cos_theta_prime)));
+
+    // Relativistic Doppler/beaming factor (for transverse motion, sin ?' ˜ sin ?_prime)
+    const doppler = 1 / (gamma * (1 - beta * Math.sin(theta_prime)));
+
+    // Intensity boost ˜ d^{power}
+    let intensity = Math.pow(doppler, power);
+    intensity = Math.max(0.01, Math.min(50, intensity)); // avoid extremes
+
+    // Color: blue-white on bright side, red-dim on faint side
+    const bright = Math.min(255, Math.floor(180 + intensity * 20));
+    const r = Math.floor(80 + 100 * (1 - frac));   // more red on trailing
+    const g = Math.floor(bright * (0.6 + 0.4 * frac));
+    const b = Math.floor(bright * (0.4 + 0.6 * frac));
+
+    ctx.strokeStyle = `rgb(${r},${g},${b})`;
+    ctx.beginPath();
+    ctx.moveTo(x, cy - radius * 0.98);
+    ctx.lineTo(x, cy + radius * 0.98);
+    ctx.stroke();
+  }
+
+  // Draw circle outline
+  ctx.strokeStyle = "#888";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+  ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = "#aaa";
+  ctx.font = "14px Arial";
+  ctx.fillText("Trailing (receding)", cx - radius - 80, cy + radius + 30);
+  ctx.fillText("Leading (approaching)", cx + radius - 20, cy + radius + 30);
+  ctx.fillText("ß = " + beta.toFixed(2), cx - 30, 30);
+}
+
+draw(); // initial draw
+</script>
+</body>
+</html>

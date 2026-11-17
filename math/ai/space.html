@@ -1,0 +1,61 @@
+<canvas id="spaceCanvas" style="background: #050505; cursor: crosshair;"></canvas>
+
+<script>
+const canvas = document.getElementById('spaceCanvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+let mouse = { x: -1000, y: -1000 };
+
+// Configuration
+const spacing = 25; 
+const strength = 60; // Try changing this!
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+resize();
+
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = '#00f2ff';
+    ctx.lineWidth = 0.8;
+
+    // Horizontal Lines
+    for (let y = 0; y <= height; y += spacing) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 10) {
+            const p = applyCurvature(x, y, mouse, strength);
+            ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+
+    // Vertical Lines
+    for (let x = 0; x <= width; x += spacing) {
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 10) {
+            const p = applyCurvature(x, y, mouse, strength);
+            ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+}
+
+function applyCurvature(x, y, mass, s) {
+    const dx = x - mass.x;
+    const dy = y - mass.y;
+    const d2 = dx * dx + dy * dy;
+    const eps = 0.001;
+    
+    const scale = Math.sqrt(d2 + s * s + eps) / Math.sqrt(d2 + eps);
+    
+    return { x: mass.x + dx * scale, y: mass.y + dy * scale };
+}
+
+draw();
+</script>

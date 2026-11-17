@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; overflow: hidden; background: #050505; font-family: sans-serif; }
+        canvas { display: block; }
+        
+        .controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #00f2ff;
+            user-select: none;
+        }
+
+        input[type=range] {
+            width: 200px;
+            cursor: pointer;
+            accent-color: #00f2ff;
+        }
+
+        label { display: block; margin-bottom: 5px; font-size: 12px; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <label>STRENGTH: <span id="val">60</span></label>
+        <input type="range" id="strengthSlider" min="0" max="300" value="60">
+    </div>
+
+    <canvas id="spaceCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById('spaceCanvas');
+const ctx = canvas.getContext('2d');
+const slider = document.getElementById('strengthSlider');
+const valDisplay = document.getElementById('val');
+
+let width, height;
+let mouse = { x: -1000, y: -1000 };
+let currentStrength = 60;
+
+// Configuration
+const spacing = 25; 
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+// Listeners
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { 
+    mouse.x = e.clientX; 
+    mouse.y = e.clientY; 
+});
+slider.addEventListener('input', (e) => {
+    currentStrength = parseFloat(e.target.value);
+    valDisplay.innerText = currentStrength;
+});
+
+resize();
+
+// The "Radial Compression" logic
+function applyCurvature(x, y, nucleus, s) {
+    const dx = x - nucleus.x;
+    const dy = y - nucleus.y;
+    const d2 = dx * dx + dy * dy;
+    const eps = 0.001;
+    
+    // Your Displacement Factor
+    const scale = Math.sqrt(d2 + s * s + eps) / Math.sqrt(d2 + eps);
+    const scale2 = Math.sqrt(d2 + s * s + eps + 1000) / Math.sqrt(d2 + eps + 1000);
+    
+    // In 3D (as you noted), this expansion would be squared laterally.
+    // In our 2D slice, the 'pushed' coordinates naturally show the 
+    // lateral stretching you described.
+//     if( d2 < 10 ) debugger;
+//if( d2 < 100000 )
+	//console.log(" radial:", d2,  scale.toFixed(3), scale2.toFixed(3), (scale-scale2)/scale2 );
+    return {
+        x: nucleus.x + dx * scale,
+        y: nucleus.y + dy * scale,
+        distortion: 100000*( Math.abs(scale - scale2) )/scale2 // We'll use this to fade the color (density)
+    };
+}
+
+// In the draw loop, we can color the lines by 'density'
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    for (let y = 0; y <= height; y += spacing) {
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 5) {
+            const p = applyCurvature(x, y, mouse, currentStrength);
+            
+            // Fade the line color where space is "less dense" (stretched)
+            const alpha = Math.max(0.1,  p.distortion);
+            ctx.strokeStyle = `rgba(0, 242, 255, ${alpha})`;
+            
+            if (x === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+    // ... repeat for vertical lines ...
+    for (let x = 0; x <= width; x += spacing) {
+        ctx.beginPath();
+        for (let y = 0; y <= height; y += 10) {
+            const p = applyCurvature(x, y, mouse, currentStrength);
+
+            const alpha = Math.max(0.1,  p.distortion);
+            ctx.strokeStyle = `rgba(0, 242, 255, ${alpha})`;
+
+            if (y === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>

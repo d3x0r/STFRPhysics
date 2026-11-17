@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; overflow: hidden; background: #020205; font-family: 'Courier New', monospace; }
+        .controls { position: absolute; top: 20px; left: 20px; background: rgba(0, 20, 30, 0.8); padding: 15px; border-radius: 4px; border: 1px solid #00f2ff; color: #00f2ff; }
+        input { width: 200px; accent-color: #00f2ff; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <label>NUCLEUS DISPLACEMENT: <span id="v">80</span></label><br>
+        <input type="range" id="s" min="0" max="250" value="80">
+        <div style="font-size: 10px; margin-top: 10px; opacity: 0.7;">Particle follows "Flat" momentum<br>but space expands beneath it.</div>
+    </div>
+    <canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const slider = document.getElementById('s');
+const val = document.getElementById('v');
+
+let w, h;
+let mouse = { x: -1000, y: -1000 };
+let strength = 80;
+let p = { x: 50, y: 50, vx: 2.5, vy: 1.2 };
+let trail = [];
+
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resize);
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+slider.addEventListener('input', e => { strength = val.innerText = parseFloat(e.target.value); });
+resize();
+
+function getSpace(x, y) {
+    const dx = x - mouse.x;
+    const dy = y - mouse.y;
+    const d2 = dx * dx + dy * dy;
+    const eps = 0.01;
+    
+    // Your Formula
+    const scale = Math.sqrt(d2 + strength * strength + eps) / Math.sqrt(d2 + eps);
+    
+    // Radial Compression (gradient check)
+    const r1 = Math.sqrt(d2);
+    const r2 = r1 + 1;
+    const r1_p = r1 * (Math.sqrt(r1*r1 + strength*strength + eps) / Math.sqrt(r1*r1 + eps));
+    const r2_p = r2 * (Math.sqrt(r2*r2 + strength*strength + eps) / Math.sqrt(r2*r2 + eps));
+    
+    return {
+        x: mouse.x + dx * scale,
+        y: mouse.y + dy * scale,
+        compression: r2_p - r1_p
+    };
+}
+
+function draw() {
+    // Motion Blur Trail Effect
+    ctx.fillStyle = "rgba(2, 2, 5, 0.2)";
+    ctx.fillRect(0, 0, w, h);
+
+    const spacing = 30;
+
+    // Draw Grid
+    ctx.strokeStyle = '#00f2ff';
+    for (let y = 0; y <= h; y += spacing) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 15) {
+            const s = getSpace(x, y);
+            ctx.lineWidth = Math.max(0.1, s.compression * 1.2);
+            if (x === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+        }
+        ctx.stroke();
+    }
+    for (let x = 0; x <= w; x += spacing) {
+        ctx.beginPath();
+        for (let y = 0; y <= h; y += 15) {
+            const s = getSpace(x, y);
+            ctx.lineWidth = Math.max(0.1, s.compression * 1.2);
+            if (y === 0) ctx.moveTo(s.x, s.y); else ctx.lineTo(s.x, s.y);
+        }
+        ctx.stroke();
+    }
+
+    // Update Particle Logic
+    p.x = (p.x + p.vx + w) % w;
+    p.y = (p.y + p.vy + h) % h;
+
+    const ps = getSpace(p.x, p.y);
+    
+    // Draw Particle
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = "#fff";
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(ps.x, ps.y, 4, 0, Math.PI*2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>
