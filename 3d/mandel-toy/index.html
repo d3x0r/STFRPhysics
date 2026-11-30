@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mandel Toy</title>
+<style>
+  html, body { margin:0; height:100%; background:#000; color:#ddd; font:13px/1.35 system-ui, sans-serif; overflow:hidden; }
+  #layout { display:grid; grid-template-columns: 1fr 420px; grid-template-rows: 1fr; height:100vh; }
+  #setPane { position:relative; min-width:0; min-height:0; overflow:hidden; }
+  #setPane canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+  #side { display:flex; flex-direction:column; border-left:1px solid #333; min-width:0; min-height:0; overflow:hidden; }
+  #controls { padding:8px; border-bottom:1px solid #333; }
+  #controls label { display:inline-block; margin:2px 10px 2px 0; white-space:nowrap; }
+  #controls input[type=number] { width:70px; background:#111; color:#ddd; border:1px solid #444; }
+  #controls input[type=range] { width:120px; vertical-align:middle; }
+  #controls button { background:#222; color:#ddd; border:1px solid #555; padding:2px 8px; cursor:pointer; }
+  #probePane { position:relative; flex:1; min-height:0; overflow:hidden; }
+  #probePane canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #walk { position:relative; height:160px; flex:none; border-top:1px solid #333; }
+  #walk canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #readout { padding:6px 8px; border-top:1px solid #333; font-family:ui-monospace, monospace; font-size:12px; white-space:pre; overflow:auto; max-height:120px; }
+  #hint { position:absolute; left:8px; top:6px; color:#fff; background:rgba(0,0,0,.55); padding:4px 6px; pointer-events:none; }
+  #status { position:absolute; right:8px; bottom:6px; color:#aaa; background:rgba(0,0,0,.55); padding:2px 6px; pointer-events:none; }
+  h4 { margin:4px 0; font-weight:600; color:#aaa; }
+</style>
+</head>
+<body>
+<div id="layout">
+  <div id="setPane">
+    <div id="hint">Click: select point &nbsp;|&nbsp; Right-drag: pan &nbsp;|&nbsp; Wheel: zoom (Shift+click in, Ctrl+click out) &nbsp;|&nbsp; Drag in orbit view: tip / rotate</div>
+    <div id="status"></div>
+  </div>
+  <div id="side">
+    <div id="controls">
+      <h4>Set</h4>
+      <label>max iter <input id="maxIter" type="number" min="10" max="5000" step="10" value="300"></label>
+      <label>escape r <input id="escapeR" type="number" min="2" max="1000" step="1" value="2"></label>
+      <label><input id="guides" type="checkbox" checked> guides</label>
+      <label><input id="autoScale" type="checkbox"> scale to max depth</label>
+      <button id="reset">reset view</button>
+      <h4>Selected point: orbit (drag 3D view to tip) and walk</h4>
+      <label>step <input id="step" type="number" min="1e-9" step="0.0005" value="0.002"></label>
+      <label>walk steps <input id="halfN" type="number" min="1" max="80" step="1" value="20"></label>
+      <label>walk dir <input id="dir" type="range" min="0" max="360" step="1" value="0"> <span id="dirVal">0</span>°</label>
+      <label>orbit height <input id="zscale" type="range" min="0.1" max="5" step="0.1" value="1"></label>
+      <label><input id="showOrbit" type="checkbox" checked> orbit on set</label>
+    </div>
+    <div id="probePane"></div>
+    <div id="walk"><canvas id="walkCanvas"></canvas></div>
+    <div id="readout">click a point…</div>
+  </div>
+</div>
+<script type="module" src="./mandel-toy.js"></script>
+</body>
+</html>

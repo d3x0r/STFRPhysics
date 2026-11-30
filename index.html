@@ -1,239 +1,322 @@
-<HTML>
-<head><title>Normal to Log Dual Quaternion Conversion</title></head>
-<BODY>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STFRPhysics demos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin:0; background:#111; color:#ddd; font:15px/1.4 system-ui, sans-serif; }
+  header { position:sticky; top:0; background:#1a1a1a; border-bottom:1px solid #333; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  header input { background:#000; color:#ddd; border:1px solid #444; padding:4px 8px; width:260px; }
+  header label { color:#aaa; font-size:13px; }
+  nav { padding:8px 16px; border-bottom:1px solid #333; font-size:13px; line-height:2; }
+  nav a { color:#8cf; text-decoration:none; margin-right:4px; }
+  nav .n { color:#666; margin-right:14px; }
+  main { padding:8px 16px 60px; max-width:1100px; }
+  h2 { margin:28px 0 4px; font-size:18px; border-bottom:1px solid #333; padding-bottom:2px; }
+  .gdesc { color:#aaa; margin:2px 0 6px; }
+  .docs { color:#888; font-size:13px; margin:0 0 6px; }
+  .docs a { color:#8cf; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { padding:5px 0; border-bottom:1px dotted #2a2a2a; }
+  li a { color:#9cf; font-weight:600; text-decoration:none; }
+  li a:hover { text-decoration:underline; }
+  .path { color:#666; font-size:12px; font-family:ui-monospace, monospace; margin-left:8px; }
+  .desc { color:#bbb; font-size:13px; }
+  li.scratch { opacity:.55; }
+  li.dup { opacity:.7; }
+  body.hide-scratch li.scratch, body.hide-scratch li.dup { display:none; }
+  li.hidden { display:none !important; }
+  section.empty { display:none; }
+</style>
+</head>
+<body class="hide-scratch">
+<header>
+  <h1>STFRPhysics demos</h1>
+  <input id="q" type="search" placeholder="filter…" autofocus>
+  <label><input id="showScratch" type="checkbox"> show scratch/duplicate pages</label>
+  <a href="https://github.com/d3x0r/STFRPhysics" style="color:#8cf;font-size:13px">repository</a>
+</header>
+<nav><a href="#rotation-space-log-quaternions">Rotation space (log-quaternions)</a> <span class="n">11</span>
+<a href="#robot-arm-frames-and-integration">Robot arm, frames and integration</a> <span class="n">9</span>
+<a href="#sphere-maps">Sphere maps</a> <span class="n">5</span>
+<a href="#spin-probability-and-bell">Spin, probability and Bell</a> <span class="n">15</span>
+<a href="#light-speed-aberration-and-relativity">Light speed, aberration and relativity</a> <span class="n">32</span>
+<a href="#interferometer-and-clock-experiment">Interferometer and clock experiment</a> <span class="n">12</span>
+<a href="#gravity-as-spatial-displacement">Gravity as spatial displacement</a> <span class="n">34</span>
+<a href="#lensing">Lensing</a> <span class="n">10</span>
+<a href="#galaxy-rotation-curves">Galaxy rotation curves</a> <span class="n">10</span>
+<a href="#waves-em-and-vacuum-microstructure">Waves, EM and vacuum microstructure</a> <span class="n">8</span>
+<a href="#mechanics">Mechanics</a> <span class="n">4</span>
+<a href="#free-space-flight-and-automaton-brains">Free space flight and automaton brains</a> <span class="n">11</span>
+<a href="#fractals-and-numeric-toys">Fractals and numeric toys</a> <span class="n">7</span>
+<a href="#geometry-tools-isosurfaces-textures-voronoi">Geometry tools: isosurfaces, textures, Voronoi</a> <span class="n">10</span>
+<a href="#leftovers">Leftovers</a> <span class="n">1</span>
+</nav>
+<main>
+<section id="rotation-space-log-quaternions"><h2>Rotation space (log-quaternions)</h2>
+<p class="gdesc">The original purpose of the repo: exploring the rotation space of log-quaternions on the normal ball.</p>
+<p class="docs">Notes: <a href="README.md">README.md</a> · <a href="whitepaper.md">whitepaper.md</a> · <a href="Twister.md">Twister.md</a> · <a href="Curvature.md">Curvature.md</a> · <a href="Development.md">Development.md</a> · <a href="MATH.md">MATH.md</a></p>
+<ul>
+<li class="" data-text="lnquat basis projection 2d canvas: stereographic-style projection of log-quaternion basis vectors (r/g/b) over a disk, 7 sliders tweak axis/angle (readme 'original math test'). index-lnquat-projection.html"><a href="index-lnquat-projection.html">lnQuat Basis Projection</a> <span class="path">index-lnquat-projection.html</span><div class="desc">2D canvas: stereographic-style projection of log-quaternion basis vectors (R/G/B) over a disk, 7 sliders tweak axis/angle (README 'Original Math Test').</div></li>
+<li class="" data-text="twist around lat/long original lnquat test (lnquattest.js): bundles of rotations around a lat/long base point with twist; shows curves of interest on the normal ball. 3d/index.html"><a href="3d/index.html">Twist around Lat/Long</a> <span class="path">3d/index.html</span><div class="desc">Original lnQuat test (lnQuatTest.js): bundles of rotations around a lat/long base point with twist; shows curves of interest on the normal ball.</div></li>
+<li class="" data-text="rotation sub-arc lnquattest2.js: shows just the sub-arc of interest from index.html plus q(x,y,z) rotation-coordinate plot; isosurface meshers loaded but hidden. 3d/index2.html"><a href="3d/index2.html">Rotation Sub-arc</a> <span class="path">3d/index2.html</span><div class="desc">lnQuatTest2.js: shows just the sub-arc of interest from index.html plus Q(x,y,z) rotation-coordinate plot; isosurface meshers loaded but hidden.</div></li>
+<li class="" data-text="curvature plots lnquattest3.js: curvature plots with free angle choice and free 'same normal' vector (not just up); the curvature.md mockup. webgl2. 3d/index3.html"><a href="3d/index3.html">Curvature Plots</a> <span class="path">3d/index3.html</span><div class="desc">lnQuatTest3.js: curvature plots with free angle choice and free 'same normal' vector (not just up); the Curvature.md mockup. WebGL2.</div></li>
+<li class="" data-text="hopf fiber explorer hopf fibration generator composing 3 rotations (turns/steps sliders), optional quaternion mode and external rotations. 3d/index4.html"><a href="3d/index4.html">Hopf Fiber Explorer</a> <span class="path">3d/index4.html</span><div class="desc">Hopf fibration generator composing 3 rotations (turns/steps sliders), optional quaternion mode and external rotations.</div></li>
+<li class="" data-text="hopf fibers on normal ball lnquattest7.js: index4 variant with basis map and 'show on normal ball' on by default, single external-rotation toggle. (near-duplicate of index4) 3d/index7.html"><a href="3d/index7.html">Hopf Fibers on Normal Ball</a> <span class="path">3d/index7.html</span><div class="desc">lnQuatTest7.js: index4 variant with basis map and 'show on normal ball' on by default, single external-rotation toggle. (near-duplicate of index4)</div></li>
+<li class="" data-text="relative rotations 5 rotations plus differentials 2-1,3-2,4-3,5-4,5-1; curvature traced 0..1 in 0.01 steps. 3d/indexrelative.html"><a href="3d/indexRelative.html">Relative Rotations</a> <span class="path">3d/indexRelative.html</span><div class="desc">5 rotations plus differentials 2-1,3-2,4-3,5-4,5-1; curvature traced 0..1 in 0.01 steps.</div></li>
+<li class="" data-text="rotating rotor field line field of an lnquat rotor: slider axis a rotated by axis b over an animated clock, drawn as rgb basis lines on a grid. freespacetest/index-rotor-field.html"><a href="freeSpaceTest/index-rotor-field.html">Rotating Rotor Field</a> <span class="path">freeSpaceTest/index-rotor-field.html</span><div class="desc">Line field of an lnQuat rotor: slider axis A rotated by axis B over an animated clock, drawn as RGB basis lines on a grid.</div></li>
+<li class="" data-text="4d/5d cross product field line field driven by controlform sliders; exercises dotcross4/dotcross5 (3d→4d→5d generalized cross products) with lnquat. partly stub geometry. freespacetest/index-cross-product.html"><a href="freeSpaceTest/index-cross-product.html">4D/5D Cross Product Field</a> <span class="path">freeSpaceTest/index-cross-product.html</span><div class="desc">Line field driven by ControlForm sliders; exercises dotcross4/dotcross5 (3D→4D→5D generalized cross products) with lnQuat. Partly stub geometry.</div></li>
+<li class="scratch" data-text="lnquat algebra table numeric table: two axis/angle rotations as quaternions, ln(), products, exp(lnq1+lnq2) and q1·q2·q1*; checks log-quaternion identities. (scratch/test) math/indextest.html"><a href="math/indexTest.html">lnQuat algebra table</a> <span class="path">math/indexTest.html</span><div class="desc">Numeric table: two axis/angle rotations as quaternions, ln(), products, exp(lnQ1+lnQ2) and Q1·Q2·Q1*; checks log-quaternion identities. (scratch/test)</div></li>
+<li class="scratch" data-text="lnquat point-rotation steps rotates a point in n steps between two axis/angle rotations and tabulates lnquat vs quat results. (scratch/test) math/indexmattest.html"><a href="math/indexMatTest.html">lnQuat point-rotation steps</a> <span class="path">math/indexMatTest.html</span><div class="desc">Rotates a point in N steps between two axis/angle rotations and tabulates lnQuat vs Quat results. (scratch/test)</div></li>
+</ul></section>
+<section id="robot-arm-frames-and-integration"><h2>Robot arm, frames and integration</h2>
+<p class="gdesc">5-segment arm driven by rotation vectors; internal vs external rotation integration.</p>
+<ul>
+<li class="" data-text="arm (additive) 5-segment arm with 5 rotation sliders, rotations simply added; shows curvature over time (readme 'arm additive'). 3d/indexarm.html"><a href="3d/indexArm.html">Arm (Additive)</a> <span class="path">3d/indexArm.html</span><div class="desc">5-segment arm with 5 rotation sliders, rotations simply added; shows curvature over time (README 'Arm Additive').</div></li>
+<li class="" data-text="arm (proper frames) 5-segment arm with each rotation applied relative to the prior frame, like a real robot arm; meshline curves. 3d/indexarmproper.html"><a href="3d/indexArmProper.html">Arm (Proper Frames)</a> <span class="path">3d/indexArmProper.html</span><div class="desc">5-segment arm with each rotation applied relative to the prior frame, like a real robot arm; MeshLine curves.</div></li>
+<li class="" data-text="arm proper (presets) older lnquat.js core: cut-down arm-proper with preset 1 (xyz) buttons; no meshline. (older sibling of indexarmproper) 3d/indexarmproper2.html"><a href="3d/indexArmProper2.html">Arm Proper (Presets)</a> <span class="path">3d/indexArmProper2.html</span><div class="desc">Older lnQuat.js core: cut-down arm-proper with Preset 1 (XYZ) buttons; no MeshLine. (older sibling of indexArmProper)</div></li>
+<li class="scratch" data-text="arm proper (experimental) experimental branch of arm proper with coincident-axle handling and failing self-tests noted in comments. (scratch/test) 3d/indexarmproper-x.html"><a href="3d/indexArmProper-x.html">Arm Proper (experimental)</a> <span class="path">3d/indexArmProper-x.html</span><div class="desc">Experimental branch of Arm Proper with coincident-axle handling and failing self-tests noted in comments. (scratch/test)</div></li>
+<li class="dup" data-text="random normals arm indexarmproper with pick random normals, draw normal ball and normalize tangents on by default. (duplicate of indexarmproper) 3d/indexrandomnormals.html"><a href="3d/indexRandomNormals.html">Random Normals Arm</a> <span class="path">3d/indexRandomNormals.html</span><div class="desc">indexArmProper with Pick Random Normals, Draw Normal Ball and Normalize Tangents on by default. (duplicate of indexArmProper)</div></li>
+<li class="" data-text="rotation integration integrates internal and external rotations of the arm; animate buttons sweep twist delta (readme 'integration test'). 3d/indexarmproper-integration.html"><a href="3d/indexArmProper-Integration.html">Rotation Integration</a> <span class="path">3d/indexArmProper-Integration.html</span><div class="desc">Integrates internal and external rotations of the arm; animate buttons sweep Twist Delta (README 'Integration Test').</div></li>
+<li class="dup" data-text="rotation integration (normal ball) same module as integration with arms off, normal ball/rot coords/fine range on by default, no animate buttons. (duplicate of indexarmproper-integration) 3d/indexarmproper-integration2.html"><a href="3d/indexArmProper-Integration2.html">Rotation Integration (normal ball)</a> <span class="path">3d/indexArmProper-Integration2.html</span><div class="desc">Same module as Integration with arms off, normal ball/rot coords/fine range on by default, no animate buttons. (duplicate of indexArmProper-Integration)</div></li>
+<li class="" data-text="orbit integration lnquattestorbits.js: integrates internal velocity/inertia (keep inertia, slerp, 2-norm add) into orbiting frames. 3d/index-orbits.html"><a href="3d/index-Orbits.html">Orbit Integration</a> <span class="path">3d/index-Orbits.html</span><div class="desc">lnQuatTestOrbits.js: integrates internal velocity/inertia (Keep Inertia, SLERP, 2-norm add) into orbiting frames.</div></li>
+<li class="" data-text="great-circle navigation 5-rotation arm driven by inertial frames with keep inertia and bisect analog options, inverse/unscaled basis maps. 3d/indexgcnav.html"><a href="3d/indexGCNav.html">Great-Circle Navigation</a> <span class="path">3d/indexGCNav.html</span><div class="desc">5-rotation arm driven by inertial frames with Keep Inertia and Bisect Analog options, inverse/unscaled basis maps.</div></li>
+</ul></section>
+<section id="sphere-maps"><h2>Sphere maps</h2>
+<p class="gdesc">Grids projected onto spheres and the covering map of rotation space.</p>
+<p class="docs">Notes: <a href="3d/indexSphereMap.md">3d/indexSphereMap.md</a> · <a href="SphereMap.md">SphereMap.md</a></p>
+<ul>
+<li class="" data-text="grid to sphere map rectangular lat/long/size/twist grid patch projected onto a sphere, with rotation-coordinate basis map; see 3d/indexspheremap.md. 3d/indexspheremap.html"><a href="3d/indexSphereMap.html">Grid to Sphere Map</a> <span class="path">3d/indexSphereMap.html</span><div class="desc">Rectangular lat/long/size/twist grid patch projected onto a sphere, with rotation-coordinate basis map; see 3d/indexSphereMap.md.</div></li>
+<li class="" data-text="sphere map 2 (inverse basis) shorter sphere-map variant with show inverse basis map instead of normal projection; no twist delta/grid steps sliders. 3d/indexspheremap2.html"><a href="3d/indexSphereMap2.html">Sphere Map 2 (inverse basis)</a> <span class="path">3d/indexSphereMap2.html</span><div class="desc">Shorter sphere-map variant with Show Inverse Basis Map instead of Normal Projection; no Twist Delta/Grid Steps sliders.</div></li>
+<li class="" data-text="sphere map 3 (circular patch) sphere map limited toward a circular patch; normal projection toggle, time scalar and twist delta but no grid steps. 3d/indexspheremap3.html"><a href="3d/indexSphereMap3.html">Sphere Map 3 (circular patch)</a> <span class="path">3d/indexSphereMap3.html</span><div class="desc">Sphere map limited toward a circular patch; Normal Projection toggle, Time Scalar and Twist Delta but no Grid Steps.</div></li>
+<li class="" data-text="sphere map textured textured surface over the (r,gamma) grid with face camera/opacity; show controls toggle. default state is a flat yz disk. 3d/indexspheremap4.html"><a href="3d/indexSphereMap4.html">Sphere Map Textured</a> <span class="path">3d/indexSphereMap4.html</span><div class="desc">Textured surface over the (r,gamma) grid with Face Camera/opacity; Show Controls toggle. Default state is a flat YZ disk.</div></li>
+<li class="" data-text="sphere map covers sphere-map shell exploring the covering map, i.e. rotation shells between π and 2π radius. 3d/indexspheremap-covers.html"><a href="3d/indexSphereMap-covers.html">Sphere Map Covers</a> <span class="path">3d/indexSphereMap-covers.html</span><div class="desc">Sphere-map shell exploring the covering map, i.e. rotation shells between π and 2π radius.</div></li>
+</ul></section>
+<section id="spin-probability-and-bell"><h2>Spin, probability and Bell</h2>
+<p class="gdesc">Spin-up probabilities over rotation space, polarizers, Bell/CHSH/GHZ games.</p>
+<p class="docs">Notes: <a href="SpinProbabilities.md">SpinProbabilities.md</a> · <a href="QuantizedProbability.md">QuantizedProbability.md</a> · <a href="LHV_Theory.md">LHV_Theory.md</a> · <a href="SpinMath.md">SpinMath.md</a></p>
+<ul>
+<li class="" data-text="qm spin probabilities lnquattest5.js: single particle/single detector spin-up probability (sin² law from qp.md) plotted over rotation space. 3d/index5.html"><a href="3d/index5.html">QM Spin Probabilities</a> <span class="path">3d/index5.html</span><div class="desc">lnQuatTest5.js: single particle/single detector spin-up probability (sin² law from qp.md) plotted over rotation space.</div></li>
+<li class="" data-text="classical spin expectations lnquattest5-spin.js: classical projection expectations for one detector; same shell as index5, only the probability law differs. 3d/index5-spin.html"><a href="3d/index5-spin.html">Classical Spin Expectations</a> <span class="path">3d/index5-spin.html</span><div class="desc">lnQuatTest5-spin.js: classical projection expectations for one detector; same shell as index5, only the probability law differs.</div></li>
+<li class="" data-text="fibonacci emitter fibers lnquattest6.js: 18 fibonacci-sphere emitter directions drawn from origin, tracing spin-chance fibers per direction. 3d/index6.html"><a href="3d/index6.html">Fibonacci Emitter Fibers</a> <span class="path">3d/index6.html</span><div class="desc">lnQuatTest6.js: 18 Fibonacci-sphere emitter directions drawn from origin, tracing spin-chance fibers per direction.</div></li>
+<li class="" data-text="spherical harmonic waves lnquatharmonics.js: three emitters (a/b/c) each with own xyz rotation; plots spin-chance waves and trajectories on the normal ball, 3-axis. 3d/indexharmonics.html"><a href="3d/indexHarmonics.html">Spherical Harmonic Waves</a> <span class="path">3d/indexHarmonics.html</span><div class="desc">lnQuatHarmonics.js: three emitters (A/B/C) each with own XYZ rotation; plots spin-chance waves and trajectories on the normal ball, 3-axis.</div></li>
+<li class="" data-text="spin-1/2 belt trick three.js r124 + dat.gui scene: spin-1/2 'belt trick' simulation around a central sphere, orbit controls, gui toggles belt-trick mode. warp/index.html"><a href="warp/index.html">Spin-1/2 Belt Trick</a> <span class="path">warp/index.html</span><div class="desc">three.js r124 + dat.GUI scene: spin-1/2 'belt trick' simulation around a central sphere, orbit controls, GUI toggles belt-trick mode.</div></li>
+<li class="" data-text="bell lhv correlation graph monte-carlo spin-axis lhv vs cos(θ) qm curve with percent-difference lines; see quantizedprobability.md. math/indexbellinequality.html"><a href="math/indexBellInequality.html">Bell LHV correlation graph</a> <span class="path">math/indexBellInequality.html</span><div class="desc">Monte-Carlo spin-axis LHV vs cos(θ) QM curve with percent-difference lines; see QuantizedProbability.md.</div></li>
+<li class="" data-text="bell graph, cos scoring belltest variant with a normalized/cosine detector scoring rule instead of the ratio rule. (near-duplicate of indexbellinequality.html) math/indexbellinequality-cos.html"><a href="math/indexBellInequality-cos.html">Bell graph, cos scoring</a> <span class="path">math/indexBellInequality-cos.html</span><div class="desc">bellTest variant with a normalized/cosine detector scoring rule instead of the ratio rule. (near-duplicate of indexBellInequality.html)</div></li>
+<li class="" data-text="polarizer correlation circle interactive circle chart: overlapping detector arcs vs angle with polarizer correlation, qm prediction and error-percent readouts; bell eq.(10) critique. math/indexbellinequality2.html"><a href="math/indexBellInequality2.html">Polarizer correlation circle</a> <span class="path">math/indexBellInequality2.html</span><div class="desc">Interactive circle chart: overlapping detector arcs vs angle with Polarizer correlation, QM prediction and error-percent readouts; Bell eq.(10) critique.</div></li>
+<li class="" data-text="stern-gerlach correlation circle same as indexbellinequality2 but scored as stern-gerlach 50/50 arcs. (near-duplicate of indexbellinequality2.html) math/indexbellinequality2-a.html"><a href="math/indexBellInequality2-a.html">Stern-Gerlach correlation circle</a> <span class="path">math/indexBellInequality2-a.html</span><div class="desc">Same as indexBellInequality2 but scored as Stern-Gerlach 50/50 arcs. (near-duplicate of indexBellInequality2.html)</div></li>
+<li class="" data-text="two-polarizer transmission percent transmission through 2 stacked polarizers as the second rotates, from an lnquat spin model with decay/settle parameters. math/indexbellinequality2_polarizers.html"><a href="math/indexBellInequality2_polarizers.html">Two-polarizer transmission</a> <span class="path">math/indexBellInequality2_polarizers.html</span><div class="desc">Percent transmission through 2 stacked polarizers as the second rotates, from an lnQuat spin model with decay/settle parameters.</div></li>
+<li class="" data-text="three-polarizer transmission transmission through polarizers at 0 and 90 with the middle one rotating; the 3-polarizer paradox in the same spin model. math/indexbellinequality3_polarizers.html"><a href="math/indexBellInequality3_polarizers.html">Three-polarizer transmission</a> <span class="path">math/indexBellInequality3_polarizers.html</span><div class="desc">Transmission through polarizers at 0 and 90 with the middle one rotating; the 3-polarizer paradox in the same spin model.</div></li>
+<li class="" data-text="ghz monte carlo ghz three-photon simulation using lnquat wave amplitudes with results, failure ratio and threshold readouts. math/indexbellinequality_ghz.html"><a href="math/indexBellInequality_GHZ.html">GHZ Monte Carlo</a> <span class="path">math/indexBellInequality_GHZ.html</span><div class="desc">GHZ three-photon simulation using lnQuat wave amplitudes with results, failure ratio and threshold readouts.</div></li>
+<li class="" data-text="chsh two-player game playable two-player chsh game with shared seeded prng, angle rulesets, and a/b/c/d/s score table. math/chsh_game.html"><a href="math/CHSH_Game.html">CHSH two-player game</a> <span class="path">math/CHSH_Game.html</span><div class="desc">Playable two-player CHSH game with shared seeded PRNG, angle rulesets, and A/B/C/D/S score table.</div></li>
+<li class="" data-text="chsh game, total-divisor scoring chsh_game with the alternate 'total divisor' scoring rule and scrolling result list. (near-duplicate of chsh_game.html) math/chsh_game2.html"><a href="math/CHSH_Game2.html">CHSH game, total-divisor scoring</a> <span class="path">math/CHSH_Game2.html</span><div class="desc">CHSH_Game with the alternate 'total divisor' scoring rule and scrolling result list. (near-duplicate of CHSH_Game.html)</div></li>
+<li class="scratch" data-text="ghz three-player game chsh_game extended to three players with shape/colour question sets; how to play is tbd. (scratch/test) math/ghz_game.html"><a href="math/GHZ_Game.html">GHZ three-player game</a> <span class="path">math/GHZ_Game.html</span><div class="desc">CHSH_Game extended to three players with Shape/Colour question sets; How to Play is TBD. (scratch/test)</div></li>
+</ul></section>
+<section id="light-speed-aberration-and-relativity"><h2>Light speed, aberration and relativity</h2>
+<p class="gdesc">Brute-force light-delay simulations: moving bodies, observers, wheels, clocks, XT graphs.</p>
+<p class="docs">Notes: <a href="LightSpeedMath.md">LightSpeedMath.md</a> · <a href="LightSpeedSim.md">LightSpeedSim.md</a> · <a href="LightSpeedNotes.md">LightSpeedNotes.md</a> · <a href="lightspeedclocks.md">lightspeedclocks.md</a> · <a href="LorentzVsReality.md">LorentzVsReality.md</a> · <a href="Relativity.FAQ.md">Relativity.FAQ.md</a></p>
+<ul>
+<li class="" data-text="light speed 1: moving body (v>c allowed) first brute-force demo: fast body passes a stationary observer, colours show emission time; default v=2,c=1 so superluminal; length contract toggle. math/indexlightspeed.html"><a href="math/indexLightSpeed.html">Light Speed 1: moving body (V>C allowed)</a> <span class="path">math/indexLightSpeed.html</span><div class="desc">First brute-force demo: fast body passes a stationary observer, colours show emission time; default V=2,C=1 so superluminal; Length Contract toggle.</div></li>
+<li class="" data-text="light speed 1a: speed-limited same as indexlightspeed but velocity is a fraction of c with a different real-time solver. (near-duplicate of indexlightspeed.html) math/indexlightspeed1.html"><a href="math/indexLightSpeed1.html">Light Speed 1a: speed-limited</a> <span class="path">math/indexLightSpeed1.html</span><div class="desc">Same as indexLightSpeed but velocity is a fraction of C with a different real-time solver. (near-duplicate of indexLightSpeed.html)</div></li>
+<li class="" data-text="light speed 2: moving observer (old) early stationary-train/moving-observer version without animate or aberration controls. (scratch/test, superseded by 2a) math/indexlightspeed2.html"><a href="math/indexLightSpeed2.html">Light Speed 2: moving observer (old)</a> <span class="path">math/indexLightSpeed2.html</span><div class="desc">Early stationary-train/moving-observer version without animate or aberration controls. (scratch/test, superseded by 2a)</div></li>
+<li class="" data-text="light speed 2a: moving observer stationary body, fast observer; adds animate and light aberration toggle and a two-place simultaneous event projection. math/indexlightspeed2a.html"><a href="math/indexLightSpeed2a.html">Light Speed 2a: moving observer</a> <span class="path">math/indexLightSpeed2a.html</span><div class="desc">Stationary body, fast observer; adds Animate and Light Aberration toggle and a two-place simultaneous event projection.</div></li>
+<li class="" data-text="light speed 3: observer on train observer rides the moving body at a settable offset; shows what the rider sees of the train and world. math/indexlightspeed3.html"><a href="math/indexLightSpeed3.html">Light Speed 3: observer on train</a> <span class="path">math/indexLightSpeed3.html</span><div class="desc">Observer rides the moving body at a settable offset; shows what the rider sees of the train and world.</div></li>
+<li class="" data-text="light speed 3a: + xt graph indexlightspeed3 plus direction slider, xt (space-time) graph, show self/show observer toggles. math/indexlightspeed3a.html"><a href="math/indexLightSpeed3a.html">Light Speed 3a: + XT graph</a> <span class="path">math/indexLightSpeed3a.html</span><div class="desc">indexLightSpeed3 plus Direction slider, XT (space-time) graph, Show Self/Show Observer toggles.</div></li>
+<li class="" data-text="light speed 3b: two independent spaces two frames each with own velocity/direction observing each other; aberration, length contraction, lock velocities, xt graph; the main working aberration demo. math/indexlightspeed3b.html"><a href="math/indexLightSpeed3b.html">Light Speed 3b: two independent spaces</a> <span class="path">math/indexLightSpeed3b.html</span><div class="desc">Two frames each with own velocity/direction observing each other; aberration, length contraction, lock velocities, XT graph; the main working aberration demo.</div></li>
+<li class="" data-text="light speed 5: 3b with aberrated segments copy of 3b that additionally draws per-segment aberrated head/tail positions. (near-duplicate of indexlightspeed3b.html) math/indexlightspeed5.html"><a href="math/indexLightSpeed5.html">Light Speed 5: 3b with aberrated segments</a> <span class="path">math/indexLightSpeed5.html</span><div class="desc">Copy of 3b that additionally draws per-segment aberrated head/tail positions. (near-duplicate of indexLightSpeed3b.html)</div></li>
+<li class="" data-text="light speed 4: direction + debug rider demo with velocity direction, view direction, z-level, show delay/aberrated and debug aberration toggles; most control-heavy variant. math/indexlightspeed4.html"><a href="math/indexLightSpeed4.html">Light Speed 4: direction + debug</a> <span class="path">math/indexLightSpeed4.html</span><div class="desc">Rider demo with velocity Direction, View Direction, Z-Level, Show Delay/Aberrated and Debug Aberration toggles; most control-heavy variant.</div></li>
+<li class="" data-text="rolling wheel spoked wheel rolling along the ground (bottom stationary, top moving) as seen with light delay; direction/offset/hide controls. math/indexlightspeed4-wheel.html"><a href="math/indexLightSpeed4-wheel.html">Rolling wheel</a> <span class="path">math/indexLightSpeed4-wheel.html</span><div class="desc">Spoked wheel rolling along the ground (bottom stationary, top moving) as seen with light delay; Direction/Offset/Hide Controls.</div></li>
+<li class="" data-text="spinning wheel in place wheel spinning about a fixed axle, optionally translated, seen with light delay; compares to the rolling case. math/indexlightspeed4-wheel2.html"><a href="math/indexLightSpeed4-wheel2.html">Spinning wheel in place</a> <span class="path">math/indexLightSpeed4-wheel2.html</span><div class="desc">Wheel spinning about a fixed axle, optionally translated, seen with light delay; compares to the rolling case.</div></li>
+<li class="" data-text="xt graph demo focuses on the x-t diagram of a moving body with direction slider and xt graph toggle; t(world) and sim-event time readouts. math/indexlightspeed-xt.html"><a href="math/indexLightSpeed-xt.html">XT graph demo</a> <span class="path">math/indexLightSpeed-xt.html</span><div class="desc">Focuses on the x-t diagram of a moving body with Direction slider and XT Graph toggle; T(world) and sim-event time readouts.</div></li>
+<li class="" data-text="xt graph, observed overlay indexlightspeed-xt variant with an extra 'observed xt graph' toggle overlaying what the observer actually sees. math/indexlightspeed-xt-observed.html"><a href="math/indexLightSpeed-xt-observed.html">XT graph, observed overlay</a> <span class="path">math/indexLightSpeed-xt-observed.html</span><div class="desc">indexLightSpeed-xt variant with an extra 'Observed XT Graph' toggle overlaying what the observer actually sees.</div></li>
+<li class="" data-text="relative clocks on a ship ship with front/back clocks between earth and andromeda; shows seen vs real clock times, the lorentz exam problem, 3 wavelength readouts (lightspeedclocks.md). math/indexlightspeed-clocks.html"><a href="math/indexLightSpeed-Clocks.html">Relative clocks on a ship</a> <span class="path">math/indexLightSpeed-Clocks.html</span><div class="desc">Ship with front/back clocks between Earth and Andromeda; shows seen vs real clock times, the Lorentz exam problem, 3 wavelength readouts (lightspeedclocks.md).</div></li>
+<li class="" data-text="relative clocks, sync variant clocks demo with different defaults (d=0, v=0.5, local observer on) and front/back clock synchronization timings. (near-duplicate of indexlightspeed-clocks.html) math/indexlightspeed-clocks2.html"><a href="math/indexLightSpeed-Clocks2.html">Relative clocks, sync variant</a> <span class="path">math/indexLightSpeed-Clocks2.html</span><div class="desc">Clocks demo with different defaults (D=0, V=0.5, local observer on) and front/back clock synchronization timings. (near-duplicate of indexLightSpeed-Clocks.html)</div></li>
+<li class="scratch" data-text="two-way light timing stripped ship demo (velocity, c, half-length) for round-trip light timing between ship ends. (scratch/test) math/indexlightspeed-twoway.html"><a href="math/indexLightSpeed-TwoWay.html">Two-way light timing</a> <span class="path">math/indexLightSpeed-TwoWay.html</span><div class="desc">Stripped ship demo (Velocity, C, Half-Length) for round-trip light timing between ship ends. (scratch/test)</div></li>
+<li class="scratch" data-text="sr comparison + tron unfinished special-relativity comparison with real/observed speed conversions and a 'tron' light-cycle canvas. (scratch/test) math/indexlightspeed-sr.html"><a href="math/indexLightSpeed-SR.html">SR comparison + Tron</a> <span class="path">math/indexLightSpeed-SR.html</span><div class="desc">Unfinished special-relativity comparison with real/observed speed conversions and a 'Tron' light-cycle canvas. (scratch/test)</div></li>
+<li class="" data-text="radial wave in moving cavity single spherical light pulse reflecting inside a moving ring/cavity, drawn relative to the ring; length contract toggle. math/indexlightspeed-radial.html"><a href="math/indexLightSpeed-radial.html">Radial wave in moving cavity</a> <span class="path">math/indexLightSpeed-radial.html</span><div class="desc">Single spherical light pulse reflecting inside a moving ring/cavity, drawn relative to the ring; Length Contract toggle.</div></li>
+<li class="" data-text="multiple rings in cavity radial demo emitting several pulse rings; picture accumulates with animation history. math/indexlightspeed-radial-waves.html"><a href="math/indexLightSpeed-radial-waves.html">Multiple rings in cavity</a> <span class="path">math/indexLightSpeed-radial-waves.html</span><div class="desc">Radial demo emitting several pulse rings; picture accumulates with animation history.</div></li>
+<li class="" data-text="radial pulse, lab frame radial demo with rings count and 'show frame moving' toggle, drawing the stationary-frame view over the cavity frame. math/indexlightspeed-radial-stationary.html"><a href="math/indexLightSpeed-radial-stationary.html">Radial pulse, lab frame</a> <span class="path">math/indexLightSpeed-radial-stationary.html</span><div class="desc">Radial demo with Rings count and 'Show Frame Moving' toggle, drawing the stationary-frame view over the cavity frame.</div></li>
+<li class="" data-text="light cones light-cone diagonals and tilted proper-time grid for observer vs observed velocities (run length, scale sliders). math/indexlightcones.html"><a href="math/indexLightCones.html">Light cones</a> <span class="path">math/indexLightCones.html</span><div class="desc">Light-cone diagonals and tilted proper-time grid for observer vs observed velocities (Run Length, Scale sliders).</div></li>
+<li class="" data-text="relativistic acceleration plots velocity under constant proper acceleration with gamma scaling (acceleration slider); page title is a leftover. math/indexrelativisticaccel.html"><a href="math/indexRelativisticAccel.html">Relativistic acceleration</a> <span class="path">math/indexRelativisticAccel.html</span><div class="desc">Plots velocity under constant proper acceleration with gamma scaling (Acceleration slider); page title is a leftover.</div></li>
+<li class="" data-text="orbital clock accumulation accumulates gamma over 4000 orbit steps for gps-like radius/velocity with phase biases and plots accumulated time difference. math/indextimeaccumulation.html"><a href="math/indexTimeAccumulation.html">Orbital clock accumulation</a> <span class="path">math/indexTimeAccumulation.html</span><div class="desc">Accumulates gamma over 4000 orbit steps for GPS-like radius/velocity with phase biases and plots accumulated time difference.</div></li>
+<li class="scratch" data-text="galaxy aberration (broken) intended to colour-shift rotating galaxy ring segments by aberration with speed/tilt sliders; throws 'sliderc is not defined'. (scratch/test) math/indexgalaxyaberration.html"><a href="math/indexGalaxyAberration.html">Galaxy aberration (broken)</a> <span class="path">math/indexGalaxyAberration.html</span><div class="desc">Intended to colour-shift rotating galaxy ring segments by aberration with Speed/Tilt sliders; throws 'sliderC is not defined'. (scratch/test)</div></li>
+<li class="" data-text="ehrenfest wheel doppler view retarded-time rendering of a relativistic spinning wheel (rim β, spokes) as seen by an offset observer, doppler-coloured segments with ghost rim and blur. ai/ehrenfest_doppler_observer.html"><a href="AI/ehrenfest_doppler_observer.html">Ehrenfest Wheel Doppler View</a> <span class="path">AI/ehrenfest_doppler_observer.html</span><div class="desc">Retarded-time rendering of a relativistic spinning wheel (rim β, spokes) as seen by an offset observer, Doppler-coloured segments with ghost rim and blur.</div></li>
+<li class="" data-text="moving resonant cavity ray-segment animation of a round cavity moving at v/c: retarded emission paths, all return rays converge, cavity shape preserved. ai/resonant_cavity_transport.html"><a href="AI/resonant_cavity_transport.html">Moving Resonant Cavity</a> <span class="path">AI/resonant_cavity_transport.html</span><div class="desc">Ray-segment animation of a round cavity moving at v/c: retarded emission paths, all return rays converge, cavity shape preserved.</div></li>
+<li class="" data-text="star beaming v1 (codex) two canvases of a laterally moving star: retarded-time surface intensity vs added emitter-aberration beaming. math/ai/codex-sphere-aberration.html"><a href="math/ai/codex-sphere-aberration.html">Star beaming v1 (Codex)</a> <span class="path">math/ai/codex-sphere-aberration.html</span><div class="desc">Two canvases of a laterally moving star: retarded-time surface intensity vs added emitter-aberration beaming.</div></li>
+<li class="" data-text="star beaming v2 (codex) working revision using relativistic.util aberration() and perspective projection; used for paper figures. math/ai/codex-sphere-aberration2.html"><a href="math/ai/codex-sphere-aberration2.html">Star beaming v2 (Codex)</a> <span class="path">math/ai/codex-sphere-aberration2.html</span><div class="desc">Working revision using relativistic.util aberration() and perspective projection; used for paper figures.</div></li>
+<li class="" data-text="sphere intensity, textbook (grok) standard sr doppler/beaming cos θ' formula across a transverse-moving disk with a β slider; not the kinematic model. math/ai/grok-sphere-aberration.html"><a href="math/ai/grok-sphere-aberration.html">Sphere intensity, textbook (Grok)</a> <span class="path">math/ai/grok-sphere-aberration.html</span><div class="desc">Standard SR Doppler/beaming cos θ' formula across a transverse-moving disk with a β slider; not the kinematic model.</div></li>
+<li class="" data-text="kinematic sphere intensity (grok) grok rewrite using the delayed-position kinematic math with length contraction (g) and c sliders. math/ai/grok-sphere-aberration2.html"><a href="math/ai/grok-sphere-aberration2.html">Kinematic sphere intensity (Grok)</a> <span class="path">math/ai/grok-sphere-aberration2.html</span><div class="desc">Grok rewrite using the delayed-position kinematic math with Length contraction (G) and C sliders.</div></li>
+<li class="" data-text="kinematic apparent shape (grok) adds apparent position: segments drawn at pos_at_emit + v·(now−t_emit), leading edge contracted, trailing elongated. math/ai/grok-sphere-aberration3.html"><a href="math/ai/grok-sphere-aberration3.html">Kinematic apparent shape (Grok)</a> <span class="path">math/ai/grok-sphere-aberration3.html</span><div class="desc">Adds apparent position: segments drawn at pos_at_emit + V·(now−T_emit), leading edge contracted, trailing elongated.</div></li>
+<li class="" data-text="centered apparent shape (grok) grok3 with the sphere re-centred and brightness from displacement projected onto the observer direction. (near-duplicate of grok-sphere-aberration3.html) math/ai/grok-sphere-aberration4.html"><a href="math/ai/grok-sphere-aberration4.html">Centered apparent shape (Grok)</a> <span class="path">math/ai/grok-sphere-aberration4.html</span><div class="desc">grok3 with the sphere re-centred and brightness from displacement projected onto the observer direction. (near-duplicate of grok-sphere-aberration3.html)</div></li>
+</ul></section>
+<section id="interferometer-and-clock-experiment"><h2>Interferometer and clock experiment</h2>
+<p class="gdesc">Michelson-style interferometers with contraction/aberration, and the proposed asynchronous-clock hardware experiment.</p>
+<p class="docs">Notes: <a href="LightSpeedExperiment.md">LightSpeedExperiment.md</a> · <a href="LightSpeedExperiment-HW-Development.md">LightSpeedExperiment-HW-Development.md</a></p>
+<ul>
+<li class="" data-text="interferometer v1 simplest moving michelson interferometer with contraction and aberration; only velocity/c/length/now sliders. math/indexinterferometer.html"><a href="math/indexInterferometer.html">Interferometer v1</a> <span class="path">math/indexInterferometer.html</span><div class="desc">Simplest moving Michelson interferometer with contraction and aberration; only Velocity/C/length/Now sliders.</div></li>
+<li class="" data-text="interferometer v2: path lengths adds total path lengths readout (left/up) to v1. math/indexinterferometer2.html"><a href="math/indexInterferometer2.html">Interferometer v2: path lengths</a> <span class="path">math/indexInterferometer2.html</span><div class="desc">Adds Total Path Lengths readout (Left/Up) to v1.</div></li>
+<li class="" data-text="interferometer v3: direction adds direction of motion slider and one-way/two-way path times per arm. math/indexinterferometer3.html"><a href="math/indexInterferometer3.html">Interferometer v3: direction</a> <span class="path">math/indexInterferometer3.html</span><div class="desc">Adds Direction of motion slider and one-way/two-way path times per arm.</div></li>
+<li class="" data-text="interferometer v4: photon stream adds frequency/angle sliders, doppler shift, clockwise/dilate/galaxy options and aberration test polar wavelength plot. math/indexinterferometer4.html"><a href="math/indexInterferometer4.html">Interferometer v4: photon stream</a> <span class="path">math/indexInterferometer4.html</span><div class="desc">Adds Frequency/Angle sliders, Doppler shift, Clockwise/Dilate/Galaxy options and Aberration Test polar wavelength plot.</div></li>
+<li class="" data-text="interferometer v4, unequal arms v4 plus left arm length and top arm length sliders for asymmetric arms. math/indexinterferometer4-arms.html"><a href="math/indexInterferometer4-arms.html">Interferometer v4, unequal arms</a> <span class="path">math/indexInterferometer4-arms.html</span><div class="desc">v4 plus Left Arm Length and Top Arm Length sliders for asymmetric arms.</div></li>
+<li class="scratch" data-text="interferometer v4, all photons v4 keeping a linked list of every emitted photon path over 2550 frames; known not to work right. (scratch/test) math/indexinterferometer4-all.html"><a href="math/indexInterferometer4-all.html">Interferometer v4, all photons</a> <span class="path">math/indexInterferometer4-all.html</span><div class="desc">v4 keeping a linked list of every emitted photon path over 2550 frames; known not to work right. (scratch/test)</div></li>
+<li class="dup" data-text="interferometer v4 isoceles essentially v4 with one extra drawn rectangle; no isoceles-specific geometry implemented. (duplicate of indexinterferometer4.html) math/indexinterferometer-isoceles.html"><a href="math/indexInterferometer-isoceles.html">Interferometer v4 isoceles</a> <span class="path">math/indexInterferometer-isoceles.html</span><div class="desc">Essentially v4 with one extra drawn rectangle; no isoceles-specific geometry implemented. (duplicate of indexInterferometer4.html)</div></li>
+<li class="" data-text="two-arm clock experiment two arms + centre emitter with photon arcs; latitude, tilt, ether direction sliders model the proposed hardware test in lightspeedexperiment.md. math/indexlightspeed-experiment.html"><a href="math/indexLightSpeed-Experiment.html">Two-arm clock experiment</a> <span class="path">math/indexLightSpeed-Experiment.html</span><div class="desc">Two arms + centre emitter with photon arcs; Latitude, Tilt, Ether Direction sliders model the proposed hardware test in LightSpeedExperiment.md.</div></li>
+<li class="" data-text="async clock drift vs pressure two clocks exchanging pulses over a fibre with daily air-pressure/refractive-index variation; noisy and smoothed delta plots (lightspeedexperiment fig 16). math/indexasyncclocks.html"><a href="math/indexAsyncClocks.html">Async clock drift vs pressure</a> <span class="path">math/indexAsyncClocks.html</span><div class="desc">Two clocks exchanging pulses over a fibre with daily air-pressure/refractive-index variation; noisy and smoothed delta plots (LightSpeedExperiment fig 16).</div></li>
+<li class="scratch" data-text="clock delta geometry reduced asyncclocks drawing only the two-line pulse exchange geometry with c and velocity sliders. (scratch/test) math/indexasyncclockdelta.html"><a href="math/indexAsyncClockDelta.html">Clock delta geometry</a> <span class="path">math/indexAsyncClockDelta.html</span><div class="desc">Reduced asyncClocks drawing only the two-line pulse exchange geometry with C and Velocity sliders. (scratch/test)</div></li>
+<li class="" data-text="async clock jitter canvas plot of two asynchronous clock tick streams (bigint ns) with send/recv jitter and smoothed deltas, for the fpga clock project. hardware/js/ui/index.html"><a href="hardware/js/ui/index.html">Async Clock Jitter</a> <span class="path">hardware/js/ui/index.html</span><div class="desc">Canvas plot of two asynchronous clock tick streams (BigInt ns) with send/recv jitter and smoothed deltas, for the FPGA clock project.</div></li>
+<li class="dup" data-text="async clocks (copy) byte-for-byte same page as hardware/js/ui/index.html. (duplicate of hardware/js/ui/index.html) hardware/js/ui/indexasyncclocks.html"><a href="hardware/js/ui/indexAsyncClocks.html">Async Clocks (copy)</a> <span class="path">hardware/js/ui/indexAsyncClocks.html</span><div class="desc">Byte-for-byte same page as hardware/js/ui/index.html. (duplicate of hardware/js/ui/index.html)</div></li>
+</ul></section>
+<section id="gravity-as-spatial-displacement"><h2>Gravity as spatial displacement</h2>
+<p class="gdesc">Displacement fields, compression geodesics, retarded gravity and orbits.</p>
+<p class="docs">Notes: <a href="Spatial%20Curvature%20Notes.md">Spatial Curvature Notes.md</a> · <a href="mathSphereDecay.md">mathSphereDecay.md</a> · <a href="RelativisticOrbits.md">RelativisticOrbits.md</a></p>
+<ul>
+<li class="" data-text="4-body displacement field 3d spatial-displacement field of 4 gravity wells at the square corners, textured dual-geometry buffers, popup sliders. 3d/index-gravity-field.html"><a href="3d/index-gravity-field.html">4-Body Displacement Field</a> <span class="path">3d/index-gravity-field.html</span><div class="desc">3D spatial-displacement field of 4 gravity wells at the square corners, textured dual-geometry buffers, popup sliders.</div></li>
+<li class="" data-text="4-body displacement ring same 4-well displacement visualizer as index-gravity-field but ring/sectioned geometry. (near-duplicate of index-gravity-field) 3d/index-gravity-field-ring.html"><a href="3d/index-gravity-field-ring.html">4-Body Displacement Ring</a> <span class="path">3d/index-gravity-field-ring.html</span><div class="desc">Same 4-well displacement visualizer as index-gravity-field but ring/sectioned geometry. (near-duplicate of index-gravity-field)</div></li>
+<li class="" data-text="gravity displacement metaballs 1024² pixel field of combined displacement from fixed gravity wells (a/b strength sliders), drawn as metaball-like contours plus arc/box measurements. math/gravityfields.html"><a href="math/gravityFields.html">Gravity displacement metaballs</a> <span class="path">math/gravityFields.html</span><div class="desc">1024² pixel field of combined displacement from fixed gravity wells (A/B strength sliders), drawn as metaball-like contours plus arc/box measurements.</div></li>
+<li class="" data-text="gravity metaballs, random wells gravityfields variant where the wells are randomizable and gradients are drawn instead of the fixed 4-well set. math/gravityfields.nbody.html"><a href="math/gravityFields.nbody.html">Gravity metaballs, random wells</a> <span class="path">math/gravityFields.nbody.html</span><div class="desc">gravityFields variant where the wells are randomizable and gradients are drawn instead of the fixed 4-well set.</div></li>
+<li class="" data-text="sphere decay field pixel map of displacement gradient around a body plus rotated great-circle curves; companion to mathspheredecay.md escape-velocity math. math/mathspheredecay.html"><a href="math/mathSphereDecay.html">Sphere decay field</a> <span class="path">math/mathSphereDecay.html</span><div class="desc">Pixel map of displacement gradient around a body plus rotated great-circle curves; companion to mathSphereDecay.md escape-velocity math.</div></li>
+<li class="" data-text="compression geodesics ray trace traces light rays through a radial spatial-compression field (gravity strength, body size, inverse curvature) and plots the bent geodesics. math/gravityraytrace.html"><a href="math/gravityRayTrace.html">Compression geodesics ray trace</a> <span class="path">math/gravityRayTrace.html</span><div class="desc">Traces light rays through a radial spatial-compression field (Gravity Strength, Body Size, Inverse Curvature) and plots the bent geodesics.</div></li>
+<li class="" data-text="geodesics with solar constants gravityraytrace with real sun mass/radius/au constants and nucleon-radius r0 model; console-logs predicted deflection in arcsec. math/gravityraytrace-irl.html"><a href="math/gravityRayTrace-IRL.html">Geodesics with solar constants</a> <span class="path">math/gravityRayTrace-IRL.html</span><div class="desc">gravityRayTrace with real Sun mass/radius/AU constants and nucleon-radius r0 model; console-logs predicted deflection in arcsec.</div></li>
+<li class="" data-text="blackhole orbit integrator euler integration of a test mass orbiting near the schwarzschild radius, drawing hue-cycled orbit paths each frame. math/gravityorbits.html"><a href="math/gravityOrbits.html">Blackhole orbit integrator</a> <span class="path">math/gravityOrbits.html</span><div class="desc">Euler integration of a test mass orbiting near the Schwarzschild radius, drawing hue-cycled orbit paths each frame.</div></li>
+<li class="dup" data-text="orbit with directional tweak copy of gravityorbits with acceleration biased by sin of position and a red gm/c ring; precession experiment. (duplicate of gravityorbits.html) math/gravityorbits-moving.html"><a href="math/gravityOrbits-moving.html">Orbit with directional tweak</a> <span class="path">math/gravityOrbits-moving.html</span><div class="desc">Copy of gravityOrbits with acceleration biased by sin of position and a red GM/c ring; precession experiment. (duplicate of gravityOrbits.html)</div></li>
+<li class="" data-text="gravity wave emission rings sun and orbiting planet emit expanding propagation rings each tick (c, orbit, orbit velocity sliders), showing retarded gravity fronts. math/indexgravitywave.html"><a href="math/indexGravityWave.html">Gravity wave emission rings</a> <span class="path">math/indexGravityWave.html</span><div class="desc">Sun and orbiting planet emit expanding propagation rings each tick (C, Orbit, Orbit Velocity sliders), showing retarded gravity fronts.</div></li>
+<li class="" data-text="kepler orbit vs retarded forces compares a kepler ellipse (green) to the orbit from delayed gravity forces (purple) with g, sunsize, vplanet sliders. math/indexgravitywave2.html"><a href="math/indexGravityWave2.html">Kepler orbit vs retarded forces</a> <span class="path">math/indexGravityWave2.html</span><div class="desc">Compares a Kepler ellipse (green) to the orbit from delayed gravity forces (purple) with G, SunSize, VPlanet sliders.</div></li>
+<li class="" data-text="aberrated-gravity orbit wedges orbit wedges of equal area per time under aberrated gravity; single-focus orbits that become circles at speed 0. math/indexgravitywave3.html"><a href="math/indexGravityWave3.html">Aberrated-gravity orbit wedges</a> <span class="path">math/indexGravityWave3.html</span><div class="desc">Orbit wedges of equal area per time under aberrated gravity; single-focus orbits that become circles at speed 0.</div></li>
+<li class="" data-text="orbit with 1pn / ppn ruler gravitywave3 extended with 1pn strength, ruler γ (ppn), ticks and xplanet sliders; overlays isotropic 1/r² orbit on the ellipse. math/indexgravitywave4.html"><a href="math/indexGravityWave4.html">Orbit with 1PN / PPN ruler</a> <span class="path">math/indexGravityWave4.html</span><div class="desc">GravityWave3 extended with 1PN strength, Ruler γ (PPN), Ticks and XPlanet sliders; overlays isotropic 1/r² orbit on the ellipse.</div></li>
+<li class="" data-text="perturbed single orbit one body around a central mass with a hand-tweaked z-skewed acceleration, 2000-step trail; sliders set axis/stress; animate rotates axis. freespacetest/index-orbit-test.html"><a href="freeSpaceTest/index-orbit-test.html">Perturbed Single Orbit</a> <span class="path">freeSpaceTest/index-orbit-test.html</span><div class="desc">One body around a central mass with a hand-tweaked z-skewed acceleration, 2000-step trail; sliders set axis/stress; animate rotates axis.</div></li>
+<li class="" data-text="sun/earth/moon/mercury orbits n-body orbit integrator with real masses, per-body time scales, scaled three.js spheres; helper funcs for rs/vo/escape velocity. freespacetest/index-orbit-test2.html"><a href="freeSpaceTest/index-orbit-test2.html">Sun/Earth/Moon/Mercury Orbits</a> <span class="path">freeSpaceTest/index-orbit-test2.html</span><div class="desc">N-body orbit integrator with real masses, per-body time scales, scaled three.js spheres; helper funcs for Rs/Vo/escape velocity.</div></li>
+<li class="" data-text="retarded-gravity solar orbits extends orbit-test2: adds venus, body velocities, realtime() light-delay solver and doppler factor to test finite-speed gravity on the inner planets. freespacetest/index-orbit-test3.html"><a href="freeSpaceTest/index-orbit-test3.html">Retarded-Gravity Solar Orbits</a> <span class="path">freeSpaceTest/index-orbit-test3.html</span><div class="desc">Extends orbit-test2: adds Venus, body velocities, RealTime() light-delay solver and Doppler factor to test finite-speed gravity on the inner planets.</div></li>
+<li class="scratch" data-text="mouse-warped grid full-screen grid of lines displaced toward the mouse by a fixed strength. (scratch/test) math/ai/space.html"><a href="math/ai/space.html">Mouse-warped grid</a> <span class="path">math/ai/space.html</span><div class="desc">Full-screen grid of lines displaced toward the mouse by a fixed strength. (scratch/test)</div></li>
+<li class="" data-text="grid with sqrt displacement formula grid warped by the (dx,dy)·sqrt(d²+s²+eps)/sqrt(d²+eps) formula with a strength slider. math/ai/space2.html"><a href="math/ai/space2.html">Grid with sqrt displacement formula</a> <span class="path">math/ai/space2.html</span><div class="desc">Grid warped by the (dx,dy)·sqrt(d²+s²+eps)/sqrt(d²+eps) formula with a STRENGTH slider.</div></li>
+<li class="" data-text="radial compression grid space2 variant adding radial compression with lateral stretching and distance-faded lines. math/ai/space3.html"><a href="math/ai/space3.html">Radial compression grid</a> <span class="path">math/ai/space3.html</span><div class="desc">space2 variant adding radial compression with lateral stretching and distance-faded lines.</div></li>
+<li class="" data-text="particle over expanding space particle keeping flat momentum while the nucleus-displaced grid expands beneath it; nucleus displacement slider. math/ai/space4.html"><a href="math/ai/space4.html">Particle over expanding space</a> <span class="path">math/ai/space4.html</span><div class="desc">Particle keeping flat momentum while the nucleus-displaced grid expands beneath it; NUCLEUS DISPLACEMENT slider.</div></li>
+<li class="scratch" data-text="mercury with retarded sun mercury orbit integrated with gravity from the sun's retarded position while the sun drifts at 370 km/s; precession toy. (scratch/test) math/ai/test.html"><a href="math/ai/test.html">Mercury with retarded Sun</a> <span class="path">math/ai/test.html</span><div class="desc">Mercury orbit integrated with gravity from the Sun's retarded position while the Sun drifts at 370 km/s; precession toy. (scratch/test)</div></li>
+<li class="scratch" data-text="mercury, cmb drift + inertia boost test.html rewritten with the sun moving in the cmb frame and an inertia_boost carry-forward factor. (scratch/test) math/ai/test2.html"><a href="math/ai/test2.html">Mercury, CMB drift + inertia boost</a> <span class="path">math/ai/test2.html</span><div class="desc">test.html rewritten with the Sun moving in the CMB frame and an INERTIA_BOOST carry-forward factor. (scratch/test)</div></li>
+<li class="" data-text="3d displacement grid + clocks orbitable 3d grid warped by signed displacement d²·cosθ (wick rotation slider) with three wireframe clocks showing position-dependent time dilation. ai/displacement_grid_space.html"><a href="AI/displacement_grid_space.html">3D Displacement Grid + Clocks</a> <span class="path">AI/displacement_grid_space.html</span><div class="desc">Orbitable 3D grid warped by signed displacement d²·cosθ (Wick rotation slider) with three wireframe clocks showing position-dependent time dilation.</div></li>
+<li class="" data-text="n-body displacement field shader animated many-body canvas with layouts (grid, spiral, shells) showing σ gravity, displacement d (closest applied last), metaball iso or vector flow fields. ai/nbody_displacement_shader.html"><a href="AI/nbody_displacement_shader.html">N-body Displacement Field Shader</a> <span class="path">AI/nbody_displacement_shader.html</span><div class="desc">Animated many-body canvas with layouts (grid, spiral, shells) showing Σ gravity, displacement D (closest applied last), metaball iso or vector flow fields.</div></li>
+<li class="" data-text="ring → disk near field static planar source rings: exact additive depth vs weak-field limit vs composed sequential displacement maps, with angular means and signed depth slope. ai/nbody_displacement_nearfield.html"><a href="AI/nbody_displacement_nearfield.html">Ring → Disk Near Field</a> <span class="path">AI/nbody_displacement_nearfield.html</span><div class="desc">Static planar source rings: exact additive depth vs weak-field limit vs composed sequential displacement maps, with angular means and signed depth slope.</div></li>
+<li class="" data-text="pushed net vs needed density plots what the r′=√(r²+d²) map supplies (tangential stretch, radial compression) vs the isotropic 1/r excess mercury/lensing need, for earth; table view. ai/pushed-net-vs-density.html"><a href="AI/pushed-net-vs-density.html">Pushed Net vs Needed Density</a> <span class="path">AI/pushed-net-vs-density.html</span><div class="desc">Plots what the r′=√(r²+d²) map supplies (tangential stretch, radial compression) vs the isotropic 1/r excess Mercury/lensing need, for Earth; table view.</div></li>
+<li class="" data-text="sawtooth radius profiles sawtooth radius profiles for isotropic storage vs the square-root map, with a ruler strip showing map cell boundaries bunching toward the surface. ai/radius_line_fresnel_steps_v2.html"><a href="AI/radius_line_fresnel_steps_v2.html">Sawtooth Radius Profiles</a> <span class="path">AI/radius_line_fresnel_steps_v2.html</span><div class="desc">Sawtooth radius profiles for isotropic storage vs the square-root map, with a ruler strip showing map cell boundaries bunching toward the surface.</div></li>
+<li class="" data-text="stfr 9-body solar system solar-system integrator comparing stfr full, newton, α₁-only and α₁+α₂ gravity modes; mercury precession readout, α contributions, baseline comparison. ai/stfr_nbody.html"><a href="AI/stfr_nbody.html">STFR 9-Body Solar System</a> <span class="path">AI/stfr_nbody.html</span><div class="desc">Solar-system integrator comparing STFR full, Newton, α₁-only and α₁+α₂ gravity modes; Mercury precession readout, α contributions, baseline comparison.</div></li>
+<li class="" data-text="stfr 9-body σ geometry solar-system sim reworked around σ displacement geometry: σ geodesic vs newton vs legacy radial, mercury precession and physics note. ai/stfr_nbody_sigma.html"><a href="AI/stfr_nbody_sigma.html">STFR 9-Body Σ Geometry</a> <span class="path">AI/stfr_nbody_sigma.html</span><div class="desc">Solar-system sim reworked around Σ displacement geometry: Σ geodesic vs Newton vs legacy radial, Mercury precession and physics note.</div></li>
+<li class="" data-text="stfr 3-body v2 rk4 three-body sim with retarded/instant σ geodesic vs newton, deformation field/ellipse/∇σ views, adjustable light speed; presets figure-8, lagrange, etc. ai/stfr_3body_sigma.html"><a href="AI/stfr_3body_sigma.html">STFR 3-Body v2</a> <span class="path">AI/stfr_3body_sigma.html</span><div class="desc">RK4 three-body sim with retarded/instant Σ geodesic vs Newton, deformation field/ellipse/∇Σ views, adjustable light speed; presets figure-8, Lagrange, etc.</div></li>
+<li class="" data-text="stfr 3-body v1 earlier 3-body retarded-σ build without light-speed slider; displacement ellipses, fewer field controls (superseded by stfr_3body_sigma.html). ai/stfr_3body_sigma2.html"><a href="AI/stfr_3body_sigma2.html">STFR 3-Body v1</a> <span class="path">AI/stfr_3body_sigma2.html</span><div class="desc">Earlier 3-body retarded-Σ build without light-speed slider; displacement ellipses, fewer field controls (superseded by stfr_3body_sigma.html).</div></li>
+<li class="" data-text="3-body drift lab v4 extends 3-body v2 with velocity-projected vs raw retarded σ, follow camera, and a binary lab tab (exact two-body ellipse, masses, e, ω) for drift tests. ai/stfr_3body_sigma_drift_lab_v4.html"><a href="AI/stfr_3body_sigma_drift_lab_v4.html">3-Body Drift Lab v4</a> <span class="path">AI/stfr_3body_sigma_drift_lab_v4.html</span><div class="desc">Extends 3-body v2 with velocity-projected vs raw retarded Σ, follow camera, and a Binary Lab tab (exact two-body ellipse, masses, e, ω) for drift tests.</div></li>
+<li class="" data-text="orbit layers mercury orbit drawn in coordinate, storage and transport (body clock/ruler) layers with closure and σ sliders; perihelion advance split into a/b terms. ai/revised/wip/proper_velocity_gravity/orbit_layers.html"><a href="AI/Revised/WIP/proper_velocity_gravity/orbit_layers.html">Orbit Layers</a> <span class="path">AI/Revised/WIP/proper_velocity_gravity/orbit_layers.html</span><div class="desc">Mercury orbit drawn in coordinate, storage and transport (body clock/ruler) layers with closure and Σ sliders; perihelion advance split into A/B terms.</div></li>
+<li class="" data-text="orbit medium ablation orbit as excitation of the storage medium: clock/storage switches, q=a(k·r̂)²+b(...) proper velocity, ablation table of perihelion advance (6=gr). ai/revised/wip/proper_velocity_gravity/orbit_medium.html"><a href="AI/Revised/WIP/proper_velocity_gravity/orbit_medium.html">Orbit Medium Ablation</a> <span class="path">AI/Revised/WIP/proper_velocity_gravity/orbit_medium.html</span><div class="desc">Orbit as excitation of the storage medium: clock/storage switches, Q=A(k·r̂)²+B(...) proper velocity, ablation table of perihelion advance (6=GR).</div></li>
+</ul></section>
+<section id="lensing"><h2>Lensing</h2>
+<p class="gdesc">Gravitational lensing by stars and clusters under GR, Newton and the HPF displacement framework.</p>
+<p class="docs">Notes: <a href="AI/Revised/README.md">AI/Revised/README.md</a></p>
+<ul>
+<li class="" data-text="comparative lensing paths side-by-side ray paths past a displaced star: straight, fermat (1+σ)² and gr dashed, limb rays and observer inset; sliders for d, radii, distances. ai/lensing_compare_3.html"><a href="AI/lensing_compare_3.html">Comparative Lensing Paths</a> <span class="path">AI/lensing_compare_3.html</span><div class="desc">Side-by-side ray paths past a displaced star: straight, Fermat (1+Σ)² and GR dashed, limb rays and observer inset; sliders for d, radii, distances.</div></li>
+<li class="scratch" data-text="stfr lens v33 compact two-panel lensing sketch: background star vs mass star + observer, limb rays and apparent position vs displacement d (scratch/test). ai/stfr_lens_v33.html"><a href="AI/stfr_lens_v33.html">STFR Lens v33</a> <span class="path">AI/stfr_lens_v33.html</span><div class="desc">Compact two-panel lensing sketch: background star vs mass star + observer, limb rays and apparent position vs displacement d (scratch/test).</div></li>
+<li class="" data-text="solar lensing three-stage star field near the sun shown at true position, limb-deflected and at-earth (gr shift) rows with exaggeration slider. ai/solar_lensing.html"><a href="AI/solar_lensing.html">Solar Lensing Three-Stage</a> <span class="path">AI/solar_lensing.html</span><div class="desc">Star field near the Sun shown at true position, limb-deflected and at-Earth (GR shift) rows with exaggeration slider.</div></li>
+<li class="" data-text="lensing celestial sphere place point masses (dark/baryonic/compact) on a celestial-sphere grid and compare gr, newtonian and hpf deflection; precursor to the cluster_lens pages. ai/lensing_sphere.html"><a href="AI/lensing_sphere.html">Lensing Celestial Sphere</a> <span class="path">AI/lensing_sphere.html</span><div class="desc">Place point masses (dark/baryonic/compact) on a celestial-sphere grid and compare GR, Newtonian and HPF deflection; precursor to the cluster_lens pages.</div></li>
+<li class="" data-text="cluster lensing (current) current cluster lensing page: same as cluster_lens_background.html but shear ticks scale with zoom and shape-scale range 1–250 (near-duplicate of ai/cluster_lens_background.html). ai/cluster-lensing/index.html"><a href="AI/cluster-lensing/index.html">Cluster Lensing (current)</a> <span class="path">AI/cluster-lensing/index.html</span><div class="desc">Current cluster lensing page: same as cluster_lens_background.html but shear ticks scale with zoom and shape-scale range 1–250 (near-duplicate of AI/cluster_lens_background.html).</div></li>
+<li class="" data-text="cluster lens + abell 2744 shapes later cluster lensing build: hpf geodesic displaced-transport mode, legacy n² boost, bullet model comparison log, abell 2744 observed-shape overlay (shape scale 0.5–12). ai/cluster_lens_background.html"><a href="AI/cluster_lens_background.html">Cluster Lens + Abell 2744 shapes</a> <span class="path">AI/cluster_lens_background.html</span><div class="desc">Later cluster lensing build: HPF geodesic displaced-transport mode, legacy n² boost, Bullet model comparison log, Abell 2744 observed-shape overlay (shape scale 0.5–12).</div></li>
+<li class="" data-text="cluster lens (standard hpf) cluster lensing with reworked modes: standard weak lens, newtonian half, hpf geodesic displaced transport, legacy hpf boost; no abell 2744 shape overlay. ai/cluster_lens_standard_hpf.html"><a href="AI/cluster_lens_standard_hpf.html">Cluster Lens (standard HPF)</a> <span class="path">AI/cluster_lens_standard_hpf.html</span><div class="desc">Cluster lensing with reworked modes: standard weak lens, Newtonian half, HPF geodesic displaced transport, legacy HPF boost; no Abell 2744 shape overlay.</div></li>
+<li class="" data-text="cluster lens (colour contours) galaxy-cluster weak-lensing grid demo (single/binary/bullet/abell 2029 presets) comparing gr, newtonian and hpf n²eff deflection; red→yellow→cyan displacement contours. ai/cluster_lens.html"><a href="AI/cluster_lens.html">Cluster Lens (colour contours)</a> <span class="path">AI/cluster_lens.html</span><div class="desc">Galaxy-cluster weak-lensing grid demo (Single/Binary/Bullet/Abell 2029 presets) comparing GR, Newtonian and HPF n²eff deflection; red→yellow→cyan displacement contours.</div></li>
+<li class="dup" data-text="cluster lens (yellow contours) same cluster lensing demo as cluster_lens.html with monochrome yellow contour palette and different default exaggeration (duplicate of ai/cluster_lens.html). ai/cluster_lens_1.html"><a href="AI/cluster_lens_1.html">Cluster Lens (yellow contours)</a> <span class="path">AI/cluster_lens_1.html</span><div class="desc">Same cluster lensing demo as cluster_lens.html with monochrome yellow contour palette and different default exaggeration (duplicate of AI/cluster_lens.html).</div></li>
+<li class="" data-text="cluster lens (stable) earlier/smaller cluster lensing build without bullet baryon-only preset; gr/newton/hpf n²eff modes plus caustic overlay toggle. ai/cluster_lens_stable.html"><a href="AI/cluster_lens_stable.html">Cluster Lens (stable)</a> <span class="path">AI/cluster_lens_stable.html</span><div class="desc">Earlier/smaller cluster lensing build without Bullet baryon-only preset; GR/Newton/HPF n²eff modes plus caustic overlay toggle.</div></li>
+</ul></section>
+<section id="galaxy-rotation-curves"><h2>Galaxy rotation curves</h2>
+<p class="gdesc">Disk occupation-profile fits to SPARC rotation curves without dark matter, and field visualizers.</p>
+<p class="docs">Notes: <a href="AI/Revised/README.md">AI/Revised/README.md</a></p>
+<ul>
+<li class="" data-text="galaxy fits gallery (177) sortable/filterable gallery of 177 sparc+mw+m31 rotation-curve fits (no dark matter), rms grades and high-amp flag, ρ and σ profiles per plot. ai/revised/fig/galaxy-fits/fits/index.html"><a href="AI/Revised/fig/galaxy-fits/fits/index.html">Galaxy Fits Gallery (177)</a> <span class="path">AI/Revised/fig/galaxy-fits/fits/index.html</span><div class="desc">Sortable/filterable gallery of 177 SPARC+MW+M31 rotation-curve fits (no dark matter), RMS grades and high-amp flag, ρ and Σ profiles per plot.</div></li>
+<li class="" data-text="disk profile fitter v2 v2 fitter with separate density and velocity scale controls instead of a single framework amp; can download v2 presets json. ai/galaxy_disk_fit_v2.html"><a href="AI/galaxy_disk_fit_v2.html">Disk Profile Fitter v2</a> <span class="path">AI/galaxy_disk_fit_v2.html</span><div class="desc">v2 fitter with separate density and velocity scale controls instead of a single framework amp; can download v2 presets JSON.</div></li>
+<li class="" data-text="disk profile fitter (edge model) sparc rotation-curve fitter with 5-segment piecewise occupation profile (rho0–rho4, r1–r5), framework amplitude fit, newton comparison curve. ai/galaxy_disk_fit.html"><a href="AI/galaxy_disk_fit.html">Disk Profile Fitter (edge model)</a> <span class="path">AI/galaxy_disk_fit.html</span><div class="desc">SPARC rotation-curve fitter with 5-segment piecewise occupation profile (rho0–rho4, r1–r5), framework amplitude fit, Newton comparison curve.</div></li>
+<li class="scratch" data-text="disk profile fitter + remap variant of galaxy_disk_fit.html adding an 'inner radius remap' diagnostic toggle; otherwise same constrained-edge fitter (scratch/test). ai/galaxy_disk_fit-remap.html"><a href="AI/galaxy_disk_fit-remap.html">Disk Profile Fitter + remap</a> <span class="path">AI/galaxy_disk_fit-remap.html</span><div class="desc">Variant of galaxy_disk_fit.html adding an 'inner radius remap' diagnostic toggle; otherwise same constrained-edge fitter (scratch/test).</div></li>
+<li class="" data-text="galaxy field gpu shader webgl shader rendering of the σ displacement field, |∇σ| acceleration and split view for a galaxy's occupation profile, with rotation-curve side panel. ai/galaxy_field_shader.html"><a href="AI/galaxy_field_shader.html">Galaxy Field GPU Shader</a> <span class="path">AI/galaxy_field_shader.html</span><div class="desc">WebGL shader rendering of the σ displacement field, |∇σ| acceleration and split view for a galaxy's occupation profile, with rotation-curve side panel.</div></li>
+<li class="" data-text="galaxy field shader (+luminosity) extends galaxy_field_shader.html with ρ luminosity and 'v flat diagnostic' tabs, min-brightness control and restyled ui. ai/galaxy_field_shader-rad.html"><a href="AI/galaxy_field_shader-rad.html">Galaxy Field Shader (+luminosity)</a> <span class="path">AI/galaxy_field_shader-rad.html</span><div class="desc">Extends galaxy_field_shader.html with ρ luminosity and 'v flat diagnostic' tabs, min-brightness control and restyled UI.</div></li>
+<li class="" data-text="galaxy field visualizer (cpu) cpu-canvas version: 2d log-luminosity displacement map and |∇σ| acceleration map from the occupation profile, with rotation curve and brightness plots. ai/galaxy_field_viz.html"><a href="AI/galaxy_field_viz.html">Galaxy Field Visualizer (CPU)</a> <span class="path">AI/galaxy_field_viz.html</span><div class="desc">CPU-canvas version: 2D log-luminosity displacement map and |∇σ| acceleration map from the occupation profile, with rotation curve and brightness plots.</div></li>
+<li class="" data-text="galaxy svg generator minimal es-module demo loading galaxy_presets/rotmod data and rendering any galaxy's fit as a downloadable svg via galaxy_svg.mjs. ai/galaxy_svg_demo.html"><a href="AI/galaxy_svg_demo.html">Galaxy SVG Generator</a> <span class="path">AI/galaxy_svg_demo.html</span><div class="desc">Minimal ES-module demo loading galaxy_presets/rotmod data and rendering any galaxy's fit as a downloadable SVG via galaxy_svg.mjs.</div></li>
+<li class="" data-text="disk ring refinement tests whether a galaxy-disk edge survives refining 4/8/16 annular source rings at fixed σd²; plots det j−1 volume excess and radial derivative, nearest-source-last. ai/disk_refinement_explorer.html"><a href="AI/disk_refinement_explorer.html">Disk Ring Refinement</a> <span class="path">AI/disk_refinement_explorer.html</span><div class="desc">Tests whether a galaxy-disk edge survives refining 4/8/16 annular source rings at fixed Σd²; plots det J−1 volume excess and radial derivative, nearest-source-last.</div></li>
+<li class="" data-text="disk thickness (nearest last) layered vs midplane-collapsed disk of displacement sources; 3d forward-mapped grid slices, radial displacement, directional stretches and analytic det j. ai/disk_thickness_explorer.html"><a href="AI/disk_thickness_explorer.html">Disk Thickness (nearest last)</a> <span class="path">AI/disk_thickness_explorer.html</span><div class="desc">Layered vs midplane-collapsed disk of displacement sources; 3D forward-mapped grid slices, radial displacement, directional stretches and analytic det J.</div></li>
+</ul></section>
+<section id="waves-em-and-vacuum-microstructure"><h2>Waves, EM and vacuum microstructure</h2>
+<p class="gdesc">LC vacuum medium toys, Huygens wavelets, blackbody spectrum.</p>
+<ul>
+<li class="" data-text="3-phase lc medium animated 3-phase lc vacuum-medium toy: phase circles, wave/magnetic/sum traces with cursor. ai/lc_threephase_circles.html"><a href="AI/lc_threephase_circles.html">3-Phase LC Medium</a> <span class="path">AI/lc_threephase_circles.html</span><div class="desc">Animated 3-phase LC vacuum-medium toy: phase circles, wave/magnetic/sum traces with cursor.</div></li>
+<li class="" data-text="lc wavepackets v17 wavepacket version of the 3-phase lc medium with reset button and quarter-period magnetic offset. ai/lc_vacuum_wavepackets_17.html"><a href="AI/lc_vacuum_wavepackets_17.html">LC Wavepackets v17</a> <span class="path">AI/lc_vacuum_wavepackets_17.html</span><div class="desc">Wavepacket version of the 3-phase LC medium with reset button and quarter-period magnetic offset.</div></li>
+<li class="" data-text="lc wavepackets (early) earlier wavepacket build: half-period magnetic offset using the next phase's colour, no reset button; superseded by _17. ai/microstructure/lc_vacuum_wavepackets.html"><a href="AI/microstructure/lc_vacuum_wavepackets.html">LC Wavepackets (early)</a> <span class="path">AI/microstructure/lc_vacuum_wavepackets.html</span><div class="desc">Earlier wavepacket build: half-period magnetic offset using the next phase's colour, no reset button; superseded by _17.</div></li>
+<li class="dup" data-text="3-phase lc medium (microstructure) byte-identical copy (duplicate of ai/lc_threephase_circles.html). ai/microstructure/lc_threephase_circles.html"><a href="AI/microstructure/lc_threephase_circles.html">3-Phase LC Medium (microstructure)</a> <span class="path">AI/microstructure/lc_threephase_circles.html</span><div class="desc">Byte-identical copy (duplicate of AI/lc_threephase_circles.html).</div></li>
+<li class="dup" data-text="lc wavepackets v17 (microstructure) byte-identical copy (duplicate of ai/lc_vacuum_wavepackets_17.html). ai/microstructure/lc_vacuum_wavepackets_17.html"><a href="AI/microstructure/lc_vacuum_wavepackets_17.html">LC Wavepackets v17 (microstructure)</a> <span class="path">AI/microstructure/lc_vacuum_wavepackets_17.html</span><div class="desc">Byte-identical copy (duplicate of AI/lc_vacuum_wavepackets_17.html).</div></li>
+<li class="" data-text="huygens wavelet sim huygens wavelet diffraction simulator with aperture/wavelength/range presets (pinhole, laser, lidar, microwave) showing near-field beam spread. ai/sonnet-claud-huygens4.html"><a href="AI/sonnet-claud-huygens4.html">Huygens Wavelet Sim</a> <span class="path">AI/sonnet-claud-huygens4.html</span><div class="desc">Huygens wavelet diffraction simulator with aperture/wavelength/range presets (pinhole, laser, LIDAR, microwave) showing near-field beam spread.</div></li>
+<li class="" data-text="blackbody spectrum interactive planck spectrum vs temperature with visible band marked, e=hf, plus mode density g(f) and occupation n(f,t) panels. ai/revised/blackbody_spectrum_with_visible_band_and_mode_density.html"><a href="AI/Revised/blackbody_spectrum_with_visible_band_and_mode_density.html">Blackbody Spectrum</a> <span class="path">AI/Revised/blackbody_spectrum_with_visible_band_and_mode_density.html</span><div class="desc">Interactive Planck spectrum vs temperature with visible band marked, E=hf, plus mode density g(f) and occupation n(f,T) panels.</div></li>
+<li class="scratch" data-text="em propagation strip toy animation stepping a 4-phase e/b-like displacement pattern along a strip every second. (scratch/test) math/mathempropagation.html"><a href="math/mathEMPropagation.html">EM propagation strip toy</a> <span class="path">math/mathEMPropagation.html</span><div class="desc">Animation stepping a 4-phase E/B-like displacement pattern along a strip every second. (scratch/test)</div></li>
+</ul></section>
+<section id="mechanics"><h2>Mechanics</h2>
+<p class="gdesc">Off-balance rotors and balance beams.</p>
+<p class="docs">Notes: <a href="AncientBalanceBeams.md">AncientBalanceBeams.md</a></p>
+<ul>
+<li class="" data-text="thornson off-balance inertia off-balance rotating-mass inertial test; cycles and inner speed sliders trace the eccentric path (full/top/bottom half). 3d/index-thornson.html"><a href="3d/index-thornson.html">Thornson Off-balance Inertia</a> <span class="path">3d/index-thornson.html</span><div class="desc">Off-balance rotating-mass inertial test; Cycles and Inner Speed sliders trace the eccentric path (full/top/bottom half).</div></li>
+<li class="" data-text="thornson accel v10 rolling-arm mechanism animation: tip trail coloured by cycle/acceleration with sampled arms and accel vectors; inner speed, cycles, half-orbit views. ai/thornson_v10_accel.html"><a href="AI/thornson_v10_accel.html">Thornson Accel v10</a> <span class="path">AI/thornson_v10_accel.html</span><div class="desc">Rolling-arm mechanism animation: tip trail coloured by cycle/acceleration with sampled arms and accel vectors; inner speed, cycles, half-orbit views.</div></li>
+<li class="" data-text="ideal beam balance beam-balance tilt vs object counts, per-object mass and beam mass with qm-style cos(a/(a+b)) comparison; ancientbalancebeams.md story. math/indexbeambalance.html"><a href="math/indexBeamBalance.html">Ideal beam balance</a> <span class="path">math/indexBeamBalance.html</span><div class="desc">Beam-balance tilt vs object counts, per-object mass and beam mass with QM-style cos(A/(A+B)) comparison; AncientBalanceBeams.md story.</div></li>
+<li class="" data-text="balance wheel (aldo costa) beam-balance code recast as a paddle/bike wheel with classical mechanics tilt readout; page title is a leftover. math/indexbalancewheel.html"><a href="math/indexBalanceWheel.html">Balance wheel (Aldo Costa)</a> <span class="path">math/indexBalanceWheel.html</span><div class="desc">Beam-balance code recast as a paddle/bike wheel with Classical Mechanics tilt readout; page title is a leftover.</div></li>
+</ul></section>
+<section id="free-space-flight-and-automaton-brains"><h2>Free space flight and automaton brains</h2>
+<p class="gdesc">Spacebugs free-flight scene and the Bug Brain neuron-board clone that steers them.</p>
+<ul>
+<li class="" data-text="spacebugs free-space flight three.js free-space scene (spacebugs.js): cannon-es bodies steered by automaton 'brains', naturalcamera 6-dof controls, tab locks cursor. freespacetest/index.html"><a href="freeSpaceTest/index.html">Spacebugs Free-Space Flight</a> <span class="path">freeSpaceTest/index.html</span><div class="desc">three.js free-space scene (spacebugs.js): cannon-es bodies steered by automaton 'brains', NaturalCamera 6-DOF controls, TAB locks cursor.</div></li>
+<li class="dup" data-text="spacebugs (old shell) same spacebugs.js scene without the help text, stylesheet points at a missing popups/styles.css. (duplicate of freespacetest/index.html) freespacetest/index-2pole.html"><a href="freeSpaceTest/index-2pole.html">Spacebugs (old shell)</a> <span class="path">freeSpaceTest/index-2pole.html</span><div class="desc">Same spacebugs.js scene without the help text, stylesheet points at a missing popups/styles.css. (duplicate of freeSpaceTest/index.html)</div></li>
+<li class="" data-text="bug brain board bug brain clone: journal notebook, neuron board editor, monitor frame and status table; loads bundled game-min.js. freespacetest/automaton/index.html"><a href="freeSpaceTest/automaton/index.html">Bug Brain Board</a> <span class="path">freeSpaceTest/automaton/index.html</span><div class="desc">Bug Brain clone: journal notebook, neuron board editor, monitor frame and status table; loads bundled game-min.js.</div></li>
+<li class="" data-text="bug brain + world view second journal ('application to synthetic brains'): board editor with a three.js world view where a bug/spider walks a branch; game2-min.js bundle. freespacetest/automaton/index2.html"><a href="freeSpaceTest/automaton/index2.html">Bug Brain + World View</a> <span class="path">freeSpaceTest/automaton/index2.html</span><div class="desc">Second journal ('Application to Synthetic Brains'): board editor with a three.js world view where a bug/spider walks a branch; game2-min.js bundle.</div></li>
+<li class="dup" data-text="bugbrain journal 1 (source) unbundled es-module version of automaton/index.html, loads game.mjs directly. (duplicate of automaton/index.html) freespacetest/automaton/board.html"><a href="freeSpaceTest/automaton/board.html">Bugbrain Journal 1 (source)</a> <span class="path">freeSpaceTest/automaton/board.html</span><div class="desc">Unbundled ES-module version of automaton/index.html, loads game.mjs directly. (duplicate of automaton/index.html)</div></li>
+<li class="dup" data-text="bugbrain journal 2 (source) unbundled version of index2.html loading game2.mjs. (duplicate of automaton/index2.html) freespacetest/automaton/board2.html"><a href="freeSpaceTest/automaton/board2.html">Bugbrain Journal 2 (source)</a> <span class="path">freeSpaceTest/automaton/board2.html</span><div class="desc">Unbundled version of index2.html loading game2.mjs. (duplicate of automaton/index2.html)</div></li>
+<li class="scratch" data-text="bug brain board test board.html layout plus credit text to tom morton's bug brain; test layout offsets. (scratch/test) freespacetest/automaton/board-test.html"><a href="freeSpaceTest/automaton/board-test.html">Bug Brain Board Test</a> <span class="path">freeSpaceTest/automaton/board-test.html</span><div class="desc">board.html layout plus credit text to Tom Morton's Bug Brain; test layout offsets. (scratch/test)</div></li>
+<li class="scratch" data-text="svg crank/wave animation inline svg test animating a scrolling sine path and a crank-driven pivot/arm/button pad. (scratch/test) freespacetest/automaton/board-testanimate.html"><a href="freeSpaceTest/automaton/board-testanimate.html">SVG Crank/Wave Animation</a> <span class="path">freeSpaceTest/automaton/board-testanimate.html</span><div class="desc">Inline SVG test animating a scrolling sine path and a crank-driven pivot/arm/button pad. (scratch/test)</div></li>
+<li class="scratch" data-text="neuron svg artwork bare svg file with gradient-filled neuron/node artwork. (scratch/test) freespacetest/automaton/board/test.html"><a href="freeSpaceTest/automaton/board/test.html">Neuron SVG Artwork</a> <span class="path">freeSpaceTest/automaton/board/test.html</span><div class="desc">Bare SVG file with gradient-filled neuron/node artwork. (scratch/test)</div></li>
+<li class="scratch" data-text="svg node to canvas test builds a gradient svg neuron node in js, converts it to a data-uri image and draws it on a 2d canvas. (scratch/test) freespacetest/automaton/min.html"><a href="freeSpaceTest/automaton/min.html">SVG Node to Canvas Test</a> <span class="path">freeSpaceTest/automaton/min.html</span><div class="desc">Builds a gradient SVG neuron node in JS, converts it to a data-URI image and draws it on a 2D canvas. (scratch/test)</div></li>
+<li class="scratch" data-text="line grid geometry test static linesegments test: a row of 400 hue-cycled segments with periodic circles; no controls. (scratch/test) freespacetest/index-geometry.html"><a href="freeSpaceTest/index-geometry.html">Line Grid Geometry Test</a> <span class="path">freeSpaceTest/index-geometry.html</span><div class="desc">Static LineSegments test: a row of 400 hue-cycled segments with periodic circles; no controls. (scratch/test)</div></li>
+</ul></section>
+<section id="fractals-and-numeric-toys"><h2>Fractals and numeric toys</h2>
+<p class="gdesc">Mandelbrot and assorted function-plotting scratch pages.</p>
+<ul>
+<li class="" data-text="mandel toy mandelbrot escape-depth viewer (port of the c mandeltoy): click a point to see its orbit in 3d (iteration as height, tip by drag) and a stepped walk away from it. 3d/mandel-toy/index.html"><a href="3d/mandel-toy/index.html">Mandel Toy</a> <span class="path">3d/mandel-toy/index.html</span><div class="desc">Mandelbrot escape-depth viewer (port of the C mandeltoy): click a point to see its orbit in 3D (iteration as height, tip by drag) and a stepped walk away from it.</div></li>
+<li class="scratch" data-text="taylor series sin/asin 2d canvas plotting hand-rolled taylor-polynomial sin/cos/asin approximations against math.* exact curves. (scratch/test) taylor.html"><a href="taylor.html">Taylor Series sin/asin</a> <span class="path">taylor.html</span><div class="desc">2D canvas plotting hand-rolled Taylor-polynomial sin/cos/asin approximations against Math.* exact curves. (scratch/test)</div></li>
+<li class="scratch" data-text="complex asin/acos plot scratch canvas plotting complex-valued asin/acos/gamma branches vs x with offset sliders; base template the other math pages were cloned from. (scratch/test) math/index.html"><a href="math/index.html">Complex asin/acos plot</a> <span class="path">math/index.html</span><div class="desc">Scratch canvas plotting complex-valued asin/acos/gamma branches vs x with offset sliders; base template the other math pages were cloned from. (scratch/test)</div></li>
+<li class="scratch" data-text="curvature curves polar curves r=1/a (circle), sin(t/2)/a and a·cot(t/2) drawn by turning/forward steps; curvature-notes experiment. (scratch/test) math/indexcurvature.html"><a href="math/indexCurvature.html">Curvature curves</a> <span class="path">math/indexCurvature.html</span><div class="desc">Polar curves r=1/A (circle), sin(t/2)/A and A·cot(t/2) drawn by turning/forward steps; curvature-notes experiment. (scratch/test)</div></li>
+<li class="scratch" data-text="triangle-wave sin/cos piecewise-linear (triangle) approximations of sine/cosine and an asin with branch tracking over an angle range. (scratch/test) math/indexsincos.html"><a href="math/indexSinCos.html">Triangle-wave sin/cos</a> <span class="path">math/indexSinCos.html</span><div class="desc">Piecewise-linear (triangle) approximations of sine/cosine and an asin with branch tracking over an angle range. (scratch/test)</div></li>
+<li class="scratch" data-text="zeta via log-complex partial sums of the riemann zeta function computed with a log-complex (ln/exp) power implementation. (scratch/test) math/indexzeta.html"><a href="math/indexZeta.html">Zeta via log-complex</a> <span class="path">math/indexZeta.html</span><div class="desc">Partial sums of the Riemann zeta function computed with a log-complex (ln/exp) power implementation. (scratch/test)</div></li>
+<li class="scratch" data-text="running average test plots a short fixed data series with random noise and a slider-scaled smoothing curve. (scratch/test) math/indexaverage.html"><a href="math/indexAverage.html">Running average test</a> <span class="path">math/indexAverage.html</span><div class="desc">Plots a short fixed data series with random noise and a slider-scaled smoothing curve. (scratch/test)</div></li>
+</ul></section>
+<section id="geometry-tools-isosurfaces-textures-voronoi"><h2>Geometry tools: isosurfaces, textures, Voronoi</h2>
+<p class="gdesc">Meshing and texture test harnesses used by the 3d demos.</p>
+<ul>
+<li class="" data-text="dual marching tetrahedra normals isosurface texture toolbox running dual-marching-tetrahedra-3d/3d2 meshers; tests normal/texture output of the dmt algorithm. 3d/index-normals.html"><a href="3d/index-normals.html">Dual Marching Tetrahedra Normals</a> <span class="path">3d/index-normals.html</span><div class="desc">Isosurface Texture Toolbox running dual-marching-tetrahedra-3D/3D2 meshers; tests normal/texture output of the DMT algorithm.</div></li>
+<li class="scratch" data-text="isosurface toolbox (voxel) mikola lysenko isosurface toolbox with the repo's marching-tetrahedra 1-4 meshers and testdata.js. (scratch/test) 3d/index-blackvoxel.html"><a href="3d/index-blackvoxel.html">Isosurface Toolbox (voxel)</a> <span class="path">3d/index-blackvoxel.html</span><div class="desc">Mikola Lysenko isosurface toolbox with the repo's marching-tetrahedra 1-4 meshers and testdata.js. (scratch/test)</div></li>
+<li class="scratch" data-text="isosurface toolbox (original) saved copy of mikolalysenko.github.io/isosurface with added marching-tetrahedra meshers. (scratch/test) 3d/isosurface toolbox.html"><a href="3d/Isosurface%20Toolbox.html">Isosurface Toolbox (original)</a> <span class="path">3d/Isosurface Toolbox.html</span><div class="desc">Saved copy of mikolalysenko.github.io/Isosurface with added marching-tetrahedra meshers. (scratch/test)</div></li>
+<li class="dup" data-text="texture tester isosurface toolbox copy with show grid and maximize/minimize/open fill modes for testing normal textures. (duplicate of isosurface toolbox) 3d/src/texture tester.html"><a href="3d/src/Texture%20Tester.html">Texture Tester</a> <span class="path">3d/src/Texture Tester.html</span><div class="desc">Isosurface Toolbox copy with Show Grid and Maximize/Minimize/Open fill modes for testing normal textures. (duplicate of Isosurface Toolbox)</div></li>
+<li class="scratch" data-text="blank template empty three.js shell loading blanktest.js; starting template for new demos. (scratch/test) 3d/index-blank.html"><a href="3d/index-blank.html">Blank Template</a> <span class="path">3d/index-blank.html</span><div class="desc">Empty three.js shell loading blankTest.js; starting template for new demos. (scratch/test)</div></li>
+<li class="scratch" data-text="perlin canvas test two bare canvases filled by perlin-min.js; perlin noise sanity test. (scratch/test) 3d/src/index-p2.html"><a href="3d/src/index-p2.html">Perlin Canvas Test</a> <span class="path">3d/src/index-p2.html</span><div class="desc">Two bare canvases filled by perlin-min.js; perlin noise sanity test. (scratch/test)</div></li>
+<li class="scratch" data-text="texture maker test fills every procedural texture from texturemaker.js into a texturestack canvas. (scratch/test) 3d/src/index.texture.test.html"><a href="3d/src/index.texture.test.html">Texture Maker Test</a> <span class="path">3d/src/index.texture.test.html</span><div class="desc">Fills every procedural texture from textureMaker.js into a TextureStack canvas. (scratch/test)</div></li>
+<li class="" data-text="texture loader test same as index.texture.test but waits on textureloader.js callback. (scratch/test, duplicate of index.texture.test) 3d/src/index.texture2.test.html"><a href="3d/src/index.texture2.test.html">Texture Loader Test</a> <span class="path">3d/src/index.texture2.test.html</span><div class="desc">Same as index.texture.test but waits on textureLoader.js callback. (scratch/test, duplicate of index.texture.test)</div></li>
+<li class="" data-text="voronoi 3d facets self-contained three.js 3d voronoi cell builder (bisector-plane clipping, sphere-clipped edges) with regenerate button. ai/space-web/voronoi_facets_11.html"><a href="AI/space-web/voronoi_facets_11.html">Voronoi 3D Facets</a> <span class="path">AI/space-web/voronoi_facets_11.html</span><div class="desc">Self-contained three.js 3D Voronoi cell builder (bisector-plane clipping, sphere-clipped edges) with regenerate button.</div></li>
+<li class="scratch" data-text="voronoi 3d library test import-map test harness for the space-web voronoi library: regenerate, sphere/aabb bounds, animate (scratch/test). ai/space-web/test/index.html"><a href="AI/space-web/test/index.html">Voronoi 3D Library Test</a> <span class="path">AI/space-web/test/index.html</span><div class="desc">Import-map test harness for the space-web Voronoi library: regenerate, sphere/AABB bounds, animate (scratch/test).</div></li>
+</ul></section>
+<section id="leftovers"><h2>Leftovers</h2>
+<ul>
+<li class="scratch" data-text="x.html saved server error page ('whoops, looks like something went wrong'), no content (scratch/test). ai/x.html"><a href="AI/x.html">x.html</a> <span class="path">AI/x.html</span><div class="desc">Saved server error page ('Whoops, looks like something went wrong'), no content (scratch/test).</div></li>
+</ul></section>
 
-<!-- it's tempting to read this, isn't it :) 
-
-This is the very first cut, based on quaternion stereograhic projection of points... it's from the front to a midring, and the back expanded to the outside 
-ring, but then crossing across the back from one side of the ring to the other is untrackable, and there's no particular sense to it.
-Then I realize, why Am I taking 4d and collapsing to 2, when really I have 3, and want to see 3d anyway
-
-
-
-
--->
-
-	<P> <A HREF="https://www.github.com/d3x0r/STFRPhysics">Repository Source...</A> 3D Test click <A HREF="3d/index.html">here?</A>
-<P>
-
-    <CANVAS WIDTH=500 height=500 ID="testSurface" style="width:500px;height:500px"></CANVAS>
-	<p>Offset X<input type="range" id="gcX" value="50"> Offset nX<input type="range" id="offsetX" value="50"> </p>
-	<p>Offset Y<input type="range" id="gcY" value="50"> Offset nY<input type="range" id="offsetY" value="50"> </p>
-	<p>Offset Z<input type="range" id="gcZ" value="50"> Offset nZ<input type="range" id="offsetZ" value="50"> </p>
-	<p>Offset T<input type="range" id="gcT" value="50">
-</BODY>
-
-<script src="src/dual-quat-webpage.js"></script>
-<SCRIPT >
-
-const canvas = document.getElementById( "testSurface" );
-const ctx = canvas.getContext( '2d' );
-
-let vals = {A:50, B:50, C:50,X:50,Y:50,Z:50,T:50};
-
-function change(evt,what) {
-	const c = evt.target;
-	console.log( "Updated:", c.value );
-	vals[what] = c.value;
-	drawLines();
+</main>
+<script>
+const q = document.getElementById( "q" ), sc = document.getElementById( "showScratch" );
+function apply() {
+	const t = q.value.trim().toLowerCase().split( /\s+/ ).filter( Boolean );
+	document.querySelectorAll( "li" ).forEach( li => {
+		const s = li.dataset.text || "";
+		li.classList.toggle( "hidden", !t.every( w => s.includes( w ) ) );
+	} );
+	document.querySelectorAll( "section" ).forEach( s =>
+		s.classList.toggle( "empty", ![ ...s.querySelectorAll( "li" ) ].some( li => li.offsetParent !== null ) ) );
 }
-
-let tmp;
-tmp = document.getElementById( "offsetX" );
-tmp.onchange = evt=>change(evt,"A");
-tmp = document.getElementById( "offsetY" );
-tmp.onchange = evt=>change(evt,"B");
-tmp = document.getElementById( "offsetZ" );
-tmp.onchange = evt=>change(evt,"C");
-
-tmp = document.getElementById( "gcX" );
-tmp.onchange = evt=>change(evt,"X");
-tmp = document.getElementById( "gcY" );
-tmp.onchange = evt=>change(evt,"Y");
-tmp = document.getElementById( "gcZ" );
-tmp.onchange = evt=>change(evt,"Z");
-tmp = document.getElementById( "gcT" );
-tmp.onchange = evt=>change(evt,"T");
-
-function drawLines() {
-
-	function drawBasis(p, q, del) {
-		const basis = q.getBasis(del);
-
-		ctx.beginPath();
-        	ctx.moveTo( p.x, p.y );
-		ctx.strokeStyle = `RGB(255,0,0)`;		
-	        ctx.lineTo( p.x + basis.right.x*10,  p.y + basis.right.y *10 );
-        	ctx.stroke();
-
-		ctx.beginPath();
-        	ctx.moveTo( p.x, p.y );
-		ctx.strokeStyle = `RGB(0,255,0)`;		
-	        ctx.lineTo( p.x + basis.up.x*10,  p.y + basis.up.y *10 );
-        	ctx.stroke();
-
-		ctx.beginPath();
-        	ctx.moveTo( p.x, p.y );
-		ctx.strokeStyle = `RGB(0,0,255)`;		
-	        ctx.lineTo(  p.x + basis.forward.x*10,  p.y + basis.forward.y *10 );
-        	ctx.stroke();
-	}
-
-	var o = [250, 250];
-	var px = 50;
-	var py = 50;
-	ctx.clearRect( 0, 0, 500, 500 );
-	const lnQY = new lnQuat( 1, { x:0, y:1, z:0 } );
-	const lnQZ = new lnQuat( 1, { x:0, y:0, z:1 } );
-	// 
-	const lnQN = new lnQuat( { x:vals.A/10-5, y:vals.B/10-5, z:vals.C/10-5 } );
-	// constructed lnQ
-	const lnQC = new lnQuat( vals.t = 5*Math.PI*(vals.T/100), { x:vals.x =vals.X/10-5, y:vals.y=vals.Y/10-5, z:vals.z=vals.Z/10-5 } );
-
-	for( var x = -2; x < 2; x += 0.01 ) {
-		for( var y = -2; y < 2; y += 0.01 ) {
-			const r = Math.sqrt(x*x + y*y);
-			const rsin = Math.sin(r*Math.PI/2);
-			if( r > 2 ) continue;
-			const theta = Math.atan2(x,y );
-			
-			//if(  ) {
-			//	ctx.fillStyle = `rgb(1,1,1)`;
-			//	
-			//} else 
-			if( Math.abs(1-r) < 0.01 )
-				ctx.fillStyle = `hsl(${180+360*(theta/(Math.PI))},75%,80%)`;
-			else {
-				if( Math.abs(theta) < 0.02 )
-					ctx.fillStyle = `hsl(${180+360*(120/(Math.PI))},75%,30%)`;
-				else if( Math.abs(Math.PI/2-theta) < 0.02 )
-					ctx.fillStyle = `hsl(${180+360*(90/(Math.PI))},75%,30%)`;
-				else
-					ctx.fillStyle = `hsl(${180+360*(theta/(Math.PI))},75%,${Math.floor(rsin*100)}%)`;
-			}
-		        ctx.fillRect( 250 + 250 * ( x/2 ), 250 + 250 * ( y/2 ), 1, 1 );
-
-		}
-	}
-	const redFrom = {x:0,y:0,z:1};
-	for( var del = 0; del < 10; del += 0.01 ) {
-	                const d = lnQY.apply( redFrom, del );
-			const r = ( ( ( d.z < 0 )?0:2 ) + ( ( d.z < 0 )?1:-1 ) * Math.sqrt(d.x*d.x + d.y*d.y) );
-
-			const rsin = Math.sin(r*Math.PI/2);
-			if( d.z < 0 ||  r > 2 ) continue;
-			const theta = Math.atan2(d.x,d.y );
-			if( Math.abs( del-1) < 0.1 ) 
-				ctx.fillStyle = `rgb(200,200,200)`;
-			else
-				ctx.fillStyle = `rgb(128,0,0)`;
-			const outX = r*Math.cos(theta);
-			const outY = r*Math.sin(theta);
-		        ctx.fillRect( 250 + 250 * ( outX/2 ), 250 + 250 * ( outY/2 ), 1, 1 );
-		
-	}
-
-	for( var del = 0; del < 10; del += 0.01 ) {
-	                const d = lnQZ.apply( redFrom, del );
-
-			const r = ( ( ( d.z < 0 )?0:2 ) + ( ( d.z < 0 )?1:-1 ) * Math.sqrt(d.x*d.x + d.y*d.y) );
-			if( r < 0 ) continue;
-			const theta = Math.atan2(d.x,d.y );
-
-			if( Math.abs( del-1) < 0.1 ) 
-				ctx.fillStyle = `rgb(200,200,200)`;
-			else
-			ctx.fillStyle = `rgb(0,128,0)`;
-			const outX = r*Math.cos(theta);
-			const outY = r*Math.sin(theta);
-		        ctx.fillRect( 250 + 250 * ( outX/2 ), 250 + 250 * ( outY/2 ), 1, 1 );
-		
-	}
-
-	for( var del = 0; del < 5; del += 0.01 ) {
-	                const d = lnQN.apply( redFrom, del );
-
-			const r = ( ( ( d.z < 0 )?2:0 ) + ( ( d.z < 0 )?-1:1 ) * Math.sqrt(d.x*d.x + d.y*d.y) );
-			if(  r < 0 ) continue;
-			const theta = Math.atan2(d.x,d.y );
-
-			if( Math.abs( del-1) < 0.1 ) 
-				ctx.fillStyle = `rgb(200,200,200)`;
-			else
-			ctx.fillStyle = `rgb(0,0,128)`;
-			const outX = r*Math.cos(theta);
-			const outY = r*Math.sin(theta);
-			if( del % 0.125  <= 0.01 ) {
-				drawBasis( {x:250 + 250 * ( outX/2 ), y:250 + 250 * ( outY/2 )}, lnQN, del );
-			}
-		        ctx.fillRect( 250 + 250 * ( outX/2 ), 250 + 250 * ( outY/2 ), 1, 1 );
-		
-	}
-
-	for( var del = 0; del < 5; del += 0.01 ) {
-	                const d = lnQC.apply( redFrom, del );
-
-			const r = ( ( ( d.z < 0 )?2:0 ) + ( ( d.z < 0 )?-1:1 ) * Math.sqrt(d.x*d.x + d.y*d.y) );
-			if(  r < 0 ) continue;
-			const theta = Math.atan2(d.x,d.y );
-
-			if( Math.abs( del-1) < 0.1 ) 
-				ctx.fillStyle = `rgb(200,200,200)`;
-			else
-			ctx.fillStyle = `rgb(0,0,128)`;
-			const outX = r*Math.cos(theta);
-			const outY = r*Math.sin(theta);
-			if( del % 0.125  <= 0.01 ) {
-				drawBasis( {x:250 + 250 * ( outX/2 ), y:250 + 250 * ( outY/2 )}, lnQC, del );
-			}
-		        ctx.fillRect( 250 + 250 * ( outX/2 ), 250 + 250 * ( outY/2 ), 1, 1 );
-		
-	}
-
-	if(0)
-	for( var c = -0.5; c < 0.5; c += 0.001 ) {
-
-
-
-	        var x = 0 + Math.cos(r*2*Math.PI )*50;
-		var y = 0 + Math.sin( r*2*Math.PI )*50;
-        
-		var dx = x - 0;
-		var dy = y - 50;
-		
-		// I want y = 100
-		var sy = ( 1)
-		var sx = -( dx / dy ) * 0.5;
-	
-				
-		ctx.beginPath();
-		ctx.strokeStyle = "red";		
-        	ctx.moveTo( o[0], o[1] );
-
-	        ctx.lineTo( o[0] +sx*10, o[1] + sy*100 );
-        	ctx.stroke();
-
-		ctx.beginPath();
-        	ctx.moveTo( o[0], 75+o[1] );
-		sx = Math.atan( sx );
-		ctx.strokeStyle = `hsl(${180+360*(sx/(Math.PI))},75%,50%)`;		
-	        ctx.lineTo( o[0] +sx*100, 75+o[1] + sy*100 );
-        	ctx.stroke();
-		
-		if( r ) {
-			ctx.beginPath();
-			ctx.moveTo( o[0]+px, o[1]-py -50);
-			//ctx.strokeStyle = `hsl(${180+90*sx},50%,50%)`;		
-		        ctx.lineTo( o[0]+x, o[1]-y -50);
-        		ctx.stroke();
-		}
-		px = x;py = y;
-
-	}
-}
-
-drawLines();
-
-</SCRIPT>
-
-</HTML>
+q.addEventListener( "input", apply );
+sc.addEventListener( "change", () => { document.body.classList.toggle( "hide-scratch", !sc.checked ); apply(); } );
+</script>
+</body>
+</html>
