@@ -12,6 +12,7 @@ let ab_test = false;
 let galaxy = false;
 let timeDilate = false;
 let clockwise = false;
+let apparatusFrame = false; // draw with the interferometer held fixed and the layer streaming past
 const runT = 4;
 const G = 3;
 const names = [];
@@ -190,6 +191,18 @@ const spanChkClockwise = document.createElement( "label" );
 spanChkClockwise.textContent = "Clockwise";
 spanChkClockwise.appendChild( chkLblClockwise );
 controls.appendChild( spanChkClockwise );
+
+//- - - - - - - - - - - - - - 
+
+const chkLblFrame = document.createElement( "input" );
+chkLblFrame.setAttribute( "type", "checkbox" );
+chkLblFrame.checked = false;
+chkLblFrame.addEventListener( "input", update );
+
+const spanChkFrame = document.createElement( "label" );
+spanChkFrame.textContent = "Apparatus Frame";
+spanChkFrame.appendChild( chkLblFrame );
+controls.appendChild( spanChkFrame );
 
 //----------------------
 
@@ -373,6 +386,7 @@ function update( evt ) {
 	galaxy = chkLblGalaxy.checked;
 	timeDilate = chkLblDilate.checked;
 	clockwise = chkLblClockwise.checked;
+	apparatusFrame = chkLblFrame.checked;
         
 	if( !animate ) 
 		ctx.clearRect( 0, 0, 1000, 1000 );
@@ -775,6 +789,10 @@ function draw(  ) {
 	const dy = -Math.sin( values.Direction );
 	const posx = dx*values.Now * values.Velocity * values.Scale;
 	const posy = dy*values.Now * values.Velocity * values.Scale;
+	// Apparatus frame: shift the whole scene back by the apparatus displacement so the
+	// interferometer stays put and the propagation layer streams past it.
+	ctx.save();
+	if( apparatusFrame ) ctx.translate( -posx, -posy );
 	// contraction gamma
 	const Lgamma =  Math.sqrt(values.C*values.C - values.Velocity*values.Velocity)/values.C;  // cc-vv/cc * c/sqrt(cc-vv) time-accurate [parabola]
 
@@ -1071,7 +1089,7 @@ function draw(  ) {
 	ctx.moveTo( 500 + values.Scale *  keyFrames_left[3].x, 500 + values.Scale * keyFrames_left[3].y );
 	ctx.lineTo( 500 + values.Scale *  keyFrames_left[4].x, 500 + values.Scale * keyFrames_left[4].y );
 	ctx.stroke();
-	
+	ctx.restore();
         
 	if( animate ) {
 		values.Now = ( ( (Date.now() ) %((runT+values.Velocity*2)*1250) ) / 1250) - runT/2;
