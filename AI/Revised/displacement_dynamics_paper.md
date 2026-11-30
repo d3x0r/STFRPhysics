@@ -156,8 +156,9 @@ The closure gives \(A\sim GM/R^2\), \(U_{\rm esc}^2\sim2GM/R\), and
 \(N=1-GM/(c^2R)+\cdots\). Its exact continuation with \(S=GM/(c^2R)\)
 has \(N>0\) for every finite depth but unbounded dilation as \(R\to0\).
 In contrast, the map depth in §2.2 is bounded by \(d/\ell_0\).
-A bounded-depth continuation must specify its relation to the exterior
-ruler before its acceleration or orbit can be evaluated. This is a question
+A bounded-depth continuation must specify its ruler to determine its
+response; §2.5 evaluates two explicit radial prescriptions. Relating either
+to the exterior requires an additional matching construction. This is a question
 about the exact functions and their coordinate conversion, not a requirement
 to derive a microscopic ontology before using the postulates.
 
@@ -186,6 +187,15 @@ The ratio \(d_b/r\) measures local deformation, whereas \(d_b/r_b\)
 bounds accumulated depth. Strong local compression can coexist with shallow
 depth. The formal inward limit is a property of the single-map continuation;
 it is not an interior solution for a resolved material body.
+
+Surface matching is likewise only a leading weak-field statement. Under
+direct identification of the surface radial labels, the map has radial
+coefficient \(D^{-2}=(1+2s_b)^{-1}\), whereas §2.3 has \(B=1+2s_b\).
+For initially resting probes the respective radial response magnitudes are
+\(c^2[\sqrt{1+2s_b}-1]/r_b\) under the compressed-ruler prescription below
+and \(c^2s_b/[r_b\sqrt{1+2s_b}]\) under the exterior prescription. They
+agree at leading order, not exactly. A common physical boundary and its
+coordinate conversion must be specified before asserting continuity.
 
 If the exponential lapse and radial energy rule are continued using this
 depth and the compressed map ruler, then
@@ -229,6 +239,14 @@ law or establishes a horizon. The circular null orbit stated in §2.4
 belongs specifically to that exterior metric continuation; visibility of
 the far side of a luminous disk requires connecting bent transport paths,
 not necessarily a circular null orbit.
+
+The unresolved matching does not invalidate the finite-depth or gradient
+results under their stated assumptions. It limits their identification
+with a single global response law. Finite test-body tidal sampling remains
+meaningful within a specified response convention; its conversion into
+material stress also requires support dynamics. Numerical results obtained
+with the historical position-only law are not automatically predictions
+of the velocity-dependent law used here.
 
 For fixed \(r_b\), the maximum depth vanishes as \(m_b\to0\). If mass
 and extent both vary, their ratio \(m_b/r_b\) controls that limit. In
@@ -314,6 +332,24 @@ converts spatial intervals in that map. It alone is not the exterior
 spacetime postulate. Reference distance, displaced distance, material rod
 length and clock period must be distinguished when interpreting their relation.
 
+For example, rewriting the exterior metric with \(R=\rho(r)\) gives
+
+\[
+ds^2=-N(S_\rho)^2c^2dt^2+
+B(S_\rho)\left(D^{-2}dr^2+D^2r^2d\Omega^2\right),\qquad
+S_\rho=\frac{GM}{c^2\sqrt{r^2+d^2}}.
+\]
+
+This is the same exterior geometry on \(R>d\). Consistently transformed
+initial conditions and observables yield the same trajectories. Keeping
+the map factors but instead evaluating the depth at \(GM/(c^2r)\) defines
+a different physical composition, which must be tested as such. The
+coordinate identity neither establishes that the map's physical role is
+exclusively interior nor excludes every physical exterior displacement
+response. The finite limit of \(S_\rho\) as \(r\to0\) reflects the chart
+boundary \(R=d\); it establishes neither a material void nor the field
+below that boundary.
+
 ### 4.2 Planar orbit equation
 
 Set \(f=e^{-2S}\), \(g=h=B\), \(u=1/R\), and use conserved
@@ -341,6 +377,34 @@ orbits; their derivations remain available in checkpoints 6–7. They are
 not added as separate precession contributions to this equation.
 
 ### 4.3 Verified orbit and optical results
+
+The observational roles of the weak coefficients can be separated by writing
+
+\[
+N=1-S+a_N S^2+O(S^3),\qquad B=1+b_B S+O(S^2),\qquad
+n=\frac{\sqrt B}{N}=1+(1+b_B/2)S+O(S^2).
+\]
+
+Leading redshift constrains the linear clock response, while leading
+deflection and delay constrain \(b_B\) to approximately two under the
+shared metric coupling. These leading measurements do not fix \(a_N\).
+The massive-body action \(-mc^2\int dt\sqrt{N^2-BV^2/c^2}\) yields,
+with \(p\) the orbital semilatus rectum,
+
+\[
+\Delta\varpi=\frac{2\pi GM}{c^2p}(3/2+b_B-a_N).
+\]
+
+This is the usual first-post-Newtonian coefficient relation [6], with
+\(\gamma_{\rm PPN}=b_B/2\) and \(\beta_{\rm PPN}=a_N+1/2\).
+For \(b_B=2\), the leading Mercury advance additionally constrains
+\(a_N\) to approximately \(1/2\) within this action and after accounting
+for other orbital contributions. This paper does not perform a new
+ephemeris parameter fit. The adopted exponential lapse supplies that
+coefficient, but so does \(N=(1+2S+2S^2)^{-1/2}\). Agreement at this order
+does not uniquely select either exact strong-field continuation or derive
+its storage mechanism. The kinetic \(V^4/8\) term in the action expansion
+contributes at the same order and is retained.
 
 The leading perihelion advance is \(6\pi GM/[c^2a(1-e^2)]\).
 For \(G=6.674\times10^{-11}\), \(M=1.989\times10^{30}\) kg,
@@ -737,3 +801,16 @@ Renamed the weak retarded field \(S_{\rm ret}\) and its radiation perturbation
 accordingly, removing its use of the exact map-depth symbol. Equations and
 response assumptions are unchanged. Historical entries retain their original
 symbols. Checked current definitions and radiation references for consistency.
+
+### F.23 — 31 October 2026: Coefficient constraints and strong-field scope
+
+Clarified which weak clock and spatial coefficients are constrained by
+redshift, optical measurements and perihelion advance under the adopted
+action. Distinguished shared weak expansions from unique exact clock laws.
+Added an explicit coordinate pullback of the exterior metric and separated
+it from an additional physical map–loading composition. Stated the limits
+of surface matching and preserved the conditional near-source response
+and finite-body results without asserting an interior-only map or an
+observational exclusion of all exterior displacement. Existing numerical
+predictions and response prescriptions are unchanged. No new-paper link
+or change of the primitive propagation notation was introduced.

@@ -28,6 +28,7 @@ Source of this folder: [`STFRPhysics/AI/Revised`](https://github.com/d3x0r/STFRP
 | 9 | Recovery of physical constants (G, h, …) | [`HPF_recovery_of_physical_constants.md`](HPF_recovery_of_physical_constants.md) | *not yet deposited* |
 | 10 | Galaxy Rotation Curves Without Dark Matter (177 galaxies) | [`WIP/galactic_dynamics_no_dark_matter.md`](WIP/galactic_dynamics_no_dark_matter.md) | [20131281](https://zenodo.org/records/20131281) · [10.5281/zenodo.20131281](https://doi.org/10.5281/zenodo.20131281) |
 | 11 | Cluster Lensing After Halo-Free Rotation Curves | [`../cluster_lensing_forward_model_draft.md`](../cluster_lensing_forward_model_draft.md) | draft only |
+| 12 | Light Aberration: why, how, and what is seen | [`WIP/light_aberration.md`](WIP/light_aberration.md) | draft only |
 
 Also in this folder (supporting, not in the main spine):
 
