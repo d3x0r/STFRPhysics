@@ -20,7 +20,7 @@ Light aberration is usually introduced as a reception-side correction: a moving 
 
 Bradley's 1729 observation that stellar positions trace small annual ellipses was explained at once by the finite speed of light and the motion of the Earth: the telescope must lean into its own motion. That explanation has survived every later reformulation, and the relativistic form of the angle relation is standard [1, 7]. What has remained one-sided in nearly all treatments is the *location* of the effect. Aberration is described as something a receiver does. Emitters are not described as doing anything.
 
-The homogeneous propagation framework cannot take that view. In the framework, a signal is transported through a single-speed propagation layer, and material systems are constituted from that same layer. A laser mounted across a moving spacecraft, firing perpendicular to the hull, either reaches the far wall at the same spot every time or it does not. If the emitted direction were fixed by the laser's rest geometry and the beam then propagated in the layer, the spot on the far wall would sit behind the laser's axis by an offset proportional to the ship's speed through the layer: the beam crosses the hull at $C$ while the wall moves on at $v$, so the spot lands a distance $eta$ times the hull width aft of the mark. The offset is a function of the speed, not of elapsed time; it would be fixed for a steady velocity and would change only when the velocity changed. Since no such drift is observed in any co-moving apparatus, the emission direction must already carry the forward adjustment. The same statement, applied to the beam splitter and mirrors of an interferometer, is what produces the null result in Appendix C of the propagation paper [1]. Aberration is therefore endpoint-local, and it is applied at both endpoints [2, Appendix A].
+The homogeneous propagation framework cannot take that view. In the framework, a signal is transported through a single-speed propagation layer, and material systems are constituted from that same layer. A laser mounted across a moving spacecraft, firing perpendicular to the hull, either reaches the far wall at the same spot every time or it does not. If the emitted direction were fixed by the laser's rest geometry and the beam then propagated in the layer, the spot on the far wall would sit behind the laser's axis by an offset proportional to the ship's speed through the layer: the beam crosses the hull at $C$ while the wall moves on at $v$, so the spot lands a distance $\eta$ times the hull width aft of the mark. The offset is a function of the speed, not of elapsed time; it would be fixed for a steady velocity and would change only when the velocity changed. Since no such drift is observed in any co-moving apparatus, the emission direction must already carry the forward adjustment. The same statement, applied to the beam splitter and mirrors of an interferometer, is what produces the null result in Appendix C of the propagation paper [1]. Aberration is therefore endpoint-local, and it is applied at both endpoints [2, Appendix A].
 
 The purpose of the present paper is expository rather than new. The pieces exist in the propagation paper (§7 and Appendices B, C), in the comparative overview (Appendix A), and in the pulsar-timing proposal (§4). They are gathered here, the "why" is stated in propagation-first terms, the "how" is given as the behaviour of the lagged cloud of a bound system, the rule is written out in the form used by the simulation code, and the "what" is shown with annotated screenshots of the demonstration programs that were built while the framework was being worked out. Section 6 then explains why aberration can be set aside for the rest of the series.
 
@@ -86,7 +86,7 @@ Run the argument in the other direction. A source wishes to deliver a signal to 
 
 Figure 2 shows the construction as it is actually used in the moving-interferometer simulation. The apparatus drifts to the right at $0.4c$. The beam toward the upper mirror is launched leaning forward, and the two-way coordinate path lengths along the drifting arm and the transverse arm come out equal, at $2/\sqrt{1-\beta^2}=2.182$ in units of the arm length. That equality is the null fringe shift.
 
-![Figure 2. Moving interferometer with emission-side aberration](../fig/aberration/interferometer4-v0.4-annotated.png)
+![Figure 2. Moving interferometer with emission-side aberration](fig/aberration/interferometer4-v0.4-annotated.png)
 
 *Figure 2. A Michelson interferometer drifting to the right at $0.4c$ (demo: `math/indexInterferometer4.html`). The beam toward the transverse mirror is launched along the forward-aberrated direction so that it meets the mirror where the mirror will be. The two-way path lengths reported by the simulation are equal for both arms, which is the null result. Arm lengths are contracted by $\lambda(\beta)$ and segment lengths are solved from the native condition (2.1), as in Appendix C of [1].*
 
@@ -96,7 +96,7 @@ Sections 2.2 and 2.3 derive the relation, and §2.4 shows that a co-moving appar
 
 A bound system, an atom with its cloud of excitation about the nucleus or a resonator with its standing field, maintains its configuration by propagation through the layer at $C$. Every element of the cloud is where it is because of signals that left the nucleus a retarded time ago. For a system moving at $v$, the element the system treats as lateral, at felt angle $90°$ from its direction of motion, was laid down when the nucleus was a distance $\beta r$ behind its present position. In the layer that element sits behind the nucleus (Figure 1). The system does not know this. Its only notion of "lateral" is that element.
 
-![Figure 1. The lagged cloud of a moving bound system](../fig/aberration/lagged-cloud-sketch.png)
+![Figure 1. The lagged cloud of a moving bound system](fig/aberration/lagged-cloud-sketch.png)
 
 *Figure 1. (A) In the atom's own terms the cloud is round, a lateral element is at $90°$, and light that arrives at it or leaves it is lateral. (B) In the layer, with the atom moving to the right at $0.6c$, the same element was laid down when the nucleus was at the hollow circle, and now sits behind the present nucleus. Light that the atom feels as lateral arrives at that element from behind, and light the atom emits laterally leaves that element and reaches the lateral point of the future nucleus along a forward-tilted line. The cloud is contracted along $v$ by $\sqrt{1-\beta^2}$; that contraction is the ruler of §2.3.*
 
@@ -193,9 +193,9 @@ The propagation paper organizes signal transfer as a sequence of stages [1, §7.
 
 Figure 3 shows a grid of points that is co-moving with an observer at $0.62c$, as the observer actually sees it, with propagation delay and length contraction applied. In panel A the aberration stage is switched off. Grid lines that are physically lateral to the observer appear swept back, because the light from a lateral point was emitted when that point was behind the observer's current position. In panel B the reception-side rotation is applied. The lateral lines return to near-perpendicular, the forward region compresses, and the rear region stretches.
 
-![Figure 3A. Observed space, aberration off](../fig/aberration/ls3b-aberration-off-annotated.png)
+![Figure 3A. Observed space, aberration off](fig/aberration/ls3b-aberration-off-annotated.png)
 
-![Figure 3B. Observed space, aberration on](../fig/aberration/ls3b-aberration-on-annotated.png)
+![Figure 3B. Observed space, aberration on](fig/aberration/ls3b-aberration-on-annotated.png)
 
 *Figure 3. Observed space for an observer at $0.62c$ (demo: `math/indexLightSpeed3b.html`). Blue and black lines are the rest grid. Red lines are where a co-moving grid is seen. A: propagation delay and contraction only. B: the reception-side aberration rotation added. The straight yellow line through the observer is the axis of motion.*
 
@@ -205,7 +205,7 @@ Panel B is not undistorted. The point of the figure is that what remains distort
 
 Figure 4 shows a laterally moving star rendered by a small ray sampler. The left panel uses propagation delay and the retarded surface normal only. The right panel adds emitter-side aberration: every surface element launches its light forward-rotated by (3.2) with the star's velocity. The visible disk is the same; the intensity distribution across it shifts toward the leading limb. This is the familiar "beaming" of a moving source, obtained here from the emission-side rotation alone rather than from a transformation of the intensity four-vector.
 
-![Figure 4. Star intensity with and without emitter-side aberration](../fig/aberration/star-intensity-pair-annotated.png)
+![Figure 4. Star intensity with and without emitter-side aberration](fig/aberration/star-intensity-pair-annotated.png)
 
 *Figure 4. A star moving to the right at $\beta=0.65$ (demo: `math/ai/codex-sphere-aberration2.html`). Left: propagation and retarded normal. Right: emitter-side aberration added. The disk outline is pinned to the frame centre so only the intensity redistribution is compared.*
 
@@ -213,7 +213,7 @@ Figure 4 shows a laterally moving star rendered by a small ray sampler. The left
 
 Figure 5 is the central figure of this paper. It is a voxel world, viewed from a single camera pose, rendered twice side by side. The vertex shader applies the full stack: propagation delay (each vertex is drawn where it was when its light left, solved from (2.1)), longitudinal contraction, and the reception-side rotation of §3.2 about the camera. The left view uses an orthographic camera; the right uses a perspective camera from the same position and orientation. The demonstration has two independent velocities: one moves the world through the propagation layer, the other moves the observer. Locking them together gives a co-moving scene; unlocking them gives relative motion.
 
-![Figure 5. Orthographic versus perspective view of the same relativistic scene](../fig/aberration/voxel-dual-view-annotated.png)
+![Figure 5. Orthographic versus perspective view of the same relativistic scene](fig/aberration/voxel-dual-view-annotated.png)
 
 *Figure 5. Same scene and camera pose throughout (demo: Voxelarium `index2-dual-view.html`, captured at 1600×900). Left column: orthographic camera. Right column: perspective camera. Row A: everything at rest. Row B: world and observer co-moving at 0.8c with delay, contraction, and aberration all on; the orthographic view bows and crushes, the perspective view is pixel-for-pixel row A. Row C: world moving at 0.6c, observer at rest, so delay and contraction act but there is no reception-side rotation. Row D: world at rest, observer moving at 0.6c the opposite way, so only the reception-side rotation acts. C and D are the same relative motion reached by different routes, and their perspective views agree.*
 
@@ -235,11 +235,11 @@ This also answers a question the author pursued in virtual reality: whether ster
 
 The stages in §4.1 are a scheduling problem as much as a geometric one. Figure 6 is a three-dimensional plot, with time on the vertical axis, of the past light cone $z=-\sqrt{x^2+y^2}/C$ of an observer together with the emission events of a moving source. The events that are seen "now" are those lying on the cone. Their spatial positions are then the inputs to the aberration rotation. Separating the scheduling (which events) from the direction update (where they are seen) is what allows the two to be switched on and off independently in Figures 3 and 5.
 
-![Figure 6. Past light cone and scheduled emission events](../fig/aberration/desmos-3d-sr-scheduling-annotated.png)
+![Figure 6. Past light cone and scheduled emission events](fig/aberration/desmos-3d-sr-scheduling-annotated.png)
 
 *Figure 6. Past-light-cone scheduling of emission events for a moving observer (Desmos 3D graph "3d SR Scheduling(4)", https://www.desmos.com/3d/wn8dthwf0t). The red cone is the set of event positions and times whose light arrives at the observer at the reference time.*
 
-![Figure 6B. Aberration experiment, T = 0](../fig/aberration/desmos-aberration-experiment.png)
+![Figure 6B. Aberration experiment, T = 0](fig/aberration/desmos-aberration-experiment.png)
 
 *Figure 6B. The companion graph "Aberration Experiment" (https://www.desmos.com/3d/zpwpm5vhiz) at $T=0$. A row of receivers along $x$ each carries three rods: the layer-frame propagation direction (green), the direction after the rotation of §3.1 (red), and the velocity line (blue). The dome of points is a hemisphere of emission directions after the same rotation, which is what a moving receiver sees of an isotropic source. The graph is read at $T=0$ because that is the instant the scheduling in Figure 6 selects; the slider then moves the events along their world lines without changing the directions.*
 
@@ -247,17 +247,17 @@ The stages in §4.1 are a scheduling problem as much as a geometric one. Figure 
 
 The two-dimensional demonstrations so far all have an open geometry: a source, a receiver, and the layer between them. Figure 7 closes the geometry. A circular cavity of half-length $L$ moves through the layer at $v=0.75c$, and at one instant a pulse is emitted from its centre in every direction. The cavity is drawn with its longitudinal contraction, so in the layer frame it is an ellipse. This is the simplest model of a bound system: an atom with a cloud of excitation about its nucleus, or an optical resonator, is a cavity whose contents must return to the centre in step or the system is not stable.
 
-![Figure 7. A radially emitted pulse inside a moving cavity](../fig/aberration/radial-cavity-annotated.png)
+![Figure 7. A radially emitted pulse inside a moving cavity](fig/aberration/radial-cavity-annotated.png)
 
 *Figure 7. (A) `indexLightSpeed-radial.html`: a single pulse emitted from the centre of a cavity moving at $0.75c$. The red curve is the pulse front at the current instant; it is a circle about the emission point in the layer, not about the cavity's present centre. Blue lines are the outbound and reflected ray paths for emission angles at $10°$ steps. (B) `indexLightSpeed-radial-stationary.html`: a train of ten pulses, drawn in the layer frame above (contracted wall, rings swept back) and in the cavity's own frame below (round wall, rings concentric).*
 
-![Figure 8. The returning bundle at three cavity speeds](../fig/aberration/radial-beaming-annotated.png)
+![Figure 8. The returning bundle at three cavity speeds](fig/aberration/radial-beaming-annotated.png)
 
 *Figure 8. The single-pulse cavity of Figure 7A at $0.3c$, $0.75c$, and $0.9c$, same instant after emission. The outbound fan is uniform at $10°$ steps in every case. The returning rays bunch into a forward bundle that narrows with speed and refocuses on the moving centre further forward; see §2.5.2 for the mechanism and the angles.*
 
 What the figure shows is that the time at which the pulse front meets the wall is a function of the emission angle. The forward wall recedes from the pulse and is met late; the rear wall advances on it and is met early; the side walls are met at an intermediate time that is itself longer than $L/C$, because the wall moves forward while the pulse crosses. With the contracted wall these times are such that every reflected ray returns to the cavity's *moving* centre at the same instant, which is the resonance condition. In panel A this is visible as the second focus of the blue rays, forward of the emission point by exactly the distance the cavity has moved during one round trip.
 
-This is the mechanism of §2.5 seen from inside. The map from emission angle in the cavity's frame to the point on the wall that is struck is the emitter-side rotation of §3.5, and the map from the wall point back to the direction of the returning ray at the centre is the receiver-side rotation of §3.1. Neither has to be added; both come out of the single-speed propagation and the moving wall. The cavity "sees" its own wall at the aberrated angles, and because the wall is contracted by the same $\sqrt{1-eta^2}$ that enters (2.4), the round trip closes. Remove the contraction and the rays return out of step, which is the same failure as the interferometer fringe shift in Figure 2. The longitudinal and transverse round-trip constructions of [1, §4–5], which are where the contraction and the excess two-way cost come from, are this picture restricted to two emission angles; the cavity is the same argument for all angles at once.
+This is the mechanism of §2.5 seen from inside. The map from emission angle in the cavity's frame to the point on the wall that is struck is the emitter-side rotation of §3.5, and the map from the wall point back to the direction of the returning ray at the centre is the receiver-side rotation of §3.1. Neither has to be added; both come out of the single-speed propagation and the moving wall. The cavity "sees" its own wall at the aberrated angles, and because the wall is contracted by the same $\sqrt{1-\eta^2}$ that enters (2.4), the round trip closes. Remove the contraction and the rays return out of step, which is the same failure as the interferometer fringe shift in Figure 2. The longitudinal and transverse round-trip constructions of [1, §4–5], which are where the contraction and the excess two-way cost come from, are this picture restricted to two emission angles; the cavity is the same argument for all angles at once.
 
 The cavity-frame view in the lower half of panel B, which is what an observer riding with the cavity would draw, is the ordinary picture of a resonator at rest: concentric rings in a round wall. That is the statement of §4.4 made for a bound system instead of a camera. A system constituted from the layer and moving uniformly through it has internal dynamics that, in its own terms, are those of the system at rest.
 
@@ -288,13 +288,13 @@ The emitter-side rotation has a consequence that the author has not seen treated
 
 The interferometer demo draws the ingredient for a single emitter. Figure 9 is its lower-left plot with the Aberration Test option on: for an emitter moving to the right at $0.569c$, the received wavelength as a function of the direction the light is received from, relative to the emitted wavelength, drawn as a radius and repeated for ten successive wavelengths so the shape reads as nested rings. The stages are applied in the pipeline order of §4.1: the source-side Doppler first, then the emitter-side rotation. The Doppler is what makes the rings a limaçon rather than a circle, compressed ahead of the emitter and stretched behind it, since the signals lagging behind a moving emitter are the ones it has run away from. The rotation then turns that pattern forward, so the direction of maximum compression is not the direction of motion but lies ahead of it by the emitter-side angle. The yellow circles are the ten wavelengths along the observer's own direction. Dilate adds the $1/\gamma$ clock factor to the Doppler, to compare against what the emitter's own frame would report; at galactic speeds the difference is far below anything a rotation-curve fit can see, and the forward turn of the pattern is the only part of this that survives to §7's remark. The demo's Galaxy option, which stacks this plot over rings of a rotating disk, is not used here because its rotation sense is currently drawn wrongly.
 
-![Figure 9. Received wavelength by direction for a moving emitter](../fig/aberration/interferometer4-doppler-rings.png)
+![Figure 9. Received wavelength by direction for a moving emitter](fig/aberration/interferometer4-doppler-rings.png)
 
 *Figure 9. `math/indexInterferometer4.html`, Aberration Test on, Galaxy off, velocity $0.569c$ to the right. Lower left: received wavelength relative to emitted, by direction of reception, for ten successive wavelengths; the pattern is Doppler-compressed ahead and stretched behind, then rotated forward by the emitter-side aberration. Yellow circles: the wavelengths along the line of sight. Upper right: the aberration map at this speed, each hue a source direction drawn along the direction it is received from. Centre: the interferometer of Figure 2 at the same velocity.*
 
 The same plot at higher speed shows where the shape goes. Before dilation the received wavelength is proportional to $1-\beta\cos\theta$ in the direction of reception, which is a limaçon; as $\beta\to1$ it closes to the cardioid $1-\cos\theta$ with its cusp at the emitter. Figure 9B is the progression. The forward and backward shifts the demo reports are $1.908$ and $0.52$ at $0.569c$, $4.405$ and $0.23$ at $0.902c$, and $22.3$ and $0.045$ at $0.996c$, so the last panel is drawn at a fifth of the length scale of the first and the backward arcs still run off the canvas. The emitter-side rotation is what turns the cusp to face the direction of motion.
 
-![Figure 9B. Received-wavelength rings at three emitter speeds](../fig/aberration/doppler-rings-row-annotated.png)
+![Figure 9B. Received-wavelength rings at three emitter speeds](fig/aberration/doppler-rings-row-annotated.png)
 
 *Figure 9B. The lower-left plot of Figure 9 at $0.569c$, $0.902c$, and $0.996c$, emitter moving to the right, Dilate on, Galaxy off. Length scale 120, 60, and 25 pixels per light-second so that the shape stays on the canvas. The limaçon of the first panel closes toward a cardioid in the third; the small loop that a two-way Doppler without rotation would draw behind the emitter does not appear, because the rotation is applied.*
 
@@ -318,6 +318,8 @@ All demonstrations are static pages in the repository https://github.com/d3x0r/S
 The aberration function shared by the two-dimensional demonstrations and the shader is the rotation rule of §3.2. It takes the seen position, the local velocity, and the local origin, forms the dot product for the magnitude and the cross product for the axis, and returns the rotated position at unchanged distance.
 
 ## Appendix B. Energy, count, and momentum flux over one round trip
+
+(Hypothetical based on existing physics models, unchecked in detail)
 
 This appendix supports §2.5.2. A cavity moves through the layer at $\vec v=\beta C\,\hat x$. At one instant it emits $N$ quanta, each of energy $E_0$ in the cavity's own terms, isotropically in its own terms. Everything below is written in the layer frame, and the only inputs are the emitter-side rotation (3.2) and the emitter-side Doppler stage of the pipeline in §4.1, both taken from [1, §7].
 
